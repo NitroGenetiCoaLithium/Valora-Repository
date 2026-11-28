@@ -38,13 +38,14 @@
             txtLogInPassword = new TextBox();
             lblLogInPassword = new Label();
             txtEmailAddress = new TextBox();
-            lblEmailAddress = new Label();
+            lblUsername = new Label();
             lblMessageLogIn = new Label();
             lblWelcomeBack = new Label();
             lblValora = new Label();
             pctLogo = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)pctLogIn).BeginInit();
             pnlLogIn.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)picShowHidePassword).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pctLogo).BeginInit();
             SuspendLayout();
             // 
@@ -68,7 +69,7 @@
             pnlLogIn.Controls.Add(txtLogInPassword);
             pnlLogIn.Controls.Add(lblLogInPassword);
             pnlLogIn.Controls.Add(txtEmailAddress);
-            pnlLogIn.Controls.Add(lblEmailAddress);
+            pnlLogIn.Controls.Add(lblUsername);
             pnlLogIn.Controls.Add(lblMessageLogIn);
             pnlLogIn.Controls.Add(lblWelcomeBack);
             pnlLogIn.Controls.Add(lblValora);
@@ -145,14 +146,14 @@
             txtEmailAddress.Size = new Size(278, 23);
             txtEmailAddress.TabIndex = 4;
             // 
-            // lblEmailAddress
+            // lblUsername
             // 
-            lblEmailAddress.AutoSize = true;
-            lblEmailAddress.Location = new Point(31, 171);
-            lblEmailAddress.Name = "lblEmailAddress";
-            lblEmailAddress.Size = new Size(81, 15);
-            lblEmailAddress.TabIndex = 3;
-            lblEmailAddress.Text = "Email Address";
+            lblUsername.AutoSize = true;
+            lblUsername.Location = new Point(31, 171);
+            lblUsername.Name = "lblUsername";
+            lblUsername.Size = new Size(60, 15);
+            lblUsername.TabIndex = 3;
+            lblUsername.Text = "Username";
             // 
             // lblMessageLogIn
             // 
@@ -208,6 +209,7 @@
             ((System.ComponentModel.ISupportInitialize)pctLogIn).EndInit();
             pnlLogIn.ResumeLayout(false);
             pnlLogIn.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)picShowHidePassword).EndInit();
             ((System.ComponentModel.ISupportInitialize)pctLogo).EndInit();
             ResumeLayout(false);
         }
@@ -223,7 +225,7 @@
         private TextBox txtLogInPassword;
         private Label lblLogInPassword;
         private TextBox txtEmailAddress;
-        private Label lblEmailAddress;
+        private Label lblUsername;
         private Button btnSignUpInLogIn;
         private Label lblDontHaveAnAccount;
         private PictureBox pctLogo;
