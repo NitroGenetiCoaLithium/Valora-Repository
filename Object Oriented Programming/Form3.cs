@@ -34,6 +34,12 @@ namespace Object_Oriented_Programming
             RoundPanel(pnlApartment3, 20);
             RoundPanel(pnlApartment4, 20);
 
+            // Rounded Rent buttons
+            RoundButton(btnRent1, 20);
+            RoundButton(btnRent2, 20);
+            RoundButton(btnRent3, 20);
+            RoundButton(btnRent4, 20);
+
             // Default save icon visibility
             pctSaveLine1.Visible = true;
             pctSaveFill1.Visible = false;
@@ -85,6 +91,26 @@ namespace Object_Oriented_Programming
             path.CloseFigure();
 
             pictureBox.Region = new Region(path);
+            path.Dispose();
+        }
+
+        // ROUND BUTTON
+        private void RoundButton(Button button, int radius)
+        {
+            GraphicsPath path = new GraphicsPath();
+
+            path.AddArc(0, 0, radius, radius, 180, 90);
+            path.AddArc(button.Width - radius, 0,
+                radius, radius, 270, 90);
+            path.AddArc(button.Width - radius,
+                button.Height - radius,
+                radius, radius, 0, 90);
+            path.AddArc(0, button.Height - radius,
+                radius, radius, 90, 90);
+
+            path.CloseFigure();
+
+            button.Region = new Region(path);
             path.Dispose();
         }
 
@@ -183,24 +209,5 @@ namespace Object_Oriented_Programming
                 pctSaveFill4, ref isSaved4);
         }
 
-        private void pnlApartment1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void pnlApartment2_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void pnlApartment3_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void pnlApartment4_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
     }
 }
