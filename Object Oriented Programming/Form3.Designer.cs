@@ -38,24 +38,28 @@
             pnl1HomePage = new Panel();
             pctLogo = new PictureBox();
             pnlApartment1 = new Panel();
+            btnRent1 = new Button();
             lbl8kPerMonth = new Label();
             pctSaveFill1 = new PictureBox();
             pctSaveLine1 = new PictureBox();
             lblGalasStBignay = new Label();
             lblSimpleApartment = new Label();
             pnlApartment2 = new Panel();
+            btnRent2 = new Button();
             lbl10kPerMonth = new Label();
             pctSaveFill2 = new PictureBox();
             pctSaveLine2 = new PictureBox();
             lblLaMesaStUgong = new Label();
             lblCozyApartmentUnit = new Label();
             pnlApartment3 = new Panel();
+            btnRent3 = new Button();
             lbl8500PerMonth = new Label();
             pctSaveFill3 = new PictureBox();
             pctSaveLine3 = new PictureBox();
             lblBalangkasBukidSubd = new Label();
             lblSpacious2RBUnit = new Label();
             pnlApartment4 = new Panel();
+            btnRent4 = new Button();
             lbl11kPerMonth = new Label();
             pctSaveFill4 = new PictureBox();
             pctSaveLine4 = new PictureBox();
@@ -158,6 +162,7 @@
             // pnlApartment1
             // 
             pnlApartment1.BackColor = Color.White;
+            pnlApartment1.Controls.Add(btnRent1);
             pnlApartment1.Controls.Add(lbl8kPerMonth);
             pnlApartment1.Controls.Add(pctSaveFill1);
             pnlApartment1.Controls.Add(pctSaveLine1);
@@ -167,14 +172,26 @@
             pnlApartment1.Name = "pnlApartment1";
             pnlApartment1.Size = new Size(1038, 78);
             pnlApartment1.TabIndex = 23;
-            pnlApartment1.Paint += pnlApartment1_Paint;
+            // 
+            // btnRent1
+            // 
+            btnRent1.BackColor = Color.DarkGreen;
+            btnRent1.FlatStyle = FlatStyle.Flat;
+            btnRent1.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnRent1.ForeColor = Color.White;
+            btnRent1.Location = new Point(827, 25);
+            btnRent1.Name = "btnRent1";
+            btnRent1.Size = new Size(106, 31);
+            btnRent1.TabIndex = 5;
+            btnRent1.Text = "Rent";
+            btnRent1.UseVisualStyleBackColor = false;
             // 
             // lbl8kPerMonth
             // 
             lbl8kPerMonth.AutoSize = true;
             lbl8kPerMonth.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
             lbl8kPerMonth.ForeColor = Color.DarkGreen;
-            lbl8kPerMonth.Location = new Point(791, 29);
+            lbl8kPerMonth.Location = new Point(671, 29);
             lbl8kPerMonth.Name = "lbl8kPerMonth";
             lbl8kPerMonth.Size = new Size(115, 21);
             lbl8kPerMonth.TabIndex = 4;
@@ -225,6 +242,7 @@
             // pnlApartment2
             // 
             pnlApartment2.BackColor = Color.White;
+            pnlApartment2.Controls.Add(btnRent2);
             pnlApartment2.Controls.Add(lbl10kPerMonth);
             pnlApartment2.Controls.Add(pctSaveFill2);
             pnlApartment2.Controls.Add(pctSaveLine2);
@@ -234,14 +252,26 @@
             pnlApartment2.Name = "pnlApartment2";
             pnlApartment2.Size = new Size(1038, 78);
             pnlApartment2.TabIndex = 24;
-            pnlApartment2.Paint += pnlApartment2_Paint;
+            // 
+            // btnRent2
+            // 
+            btnRent2.BackColor = Color.DarkGreen;
+            btnRent2.FlatStyle = FlatStyle.Flat;
+            btnRent2.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnRent2.ForeColor = Color.White;
+            btnRent2.Location = new Point(827, 24);
+            btnRent2.Name = "btnRent2";
+            btnRent2.Size = new Size(106, 31);
+            btnRent2.TabIndex = 6;
+            btnRent2.Text = "Rent";
+            btnRent2.UseVisualStyleBackColor = false;
             // 
             // lbl10kPerMonth
             // 
             lbl10kPerMonth.AutoSize = true;
             lbl10kPerMonth.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
             lbl10kPerMonth.ForeColor = Color.DarkGreen;
-            lbl10kPerMonth.Location = new Point(791, 28);
+            lbl10kPerMonth.Location = new Point(671, 28);
             lbl10kPerMonth.Name = "lbl10kPerMonth";
             lbl10kPerMonth.Size = new Size(98, 21);
             lbl10kPerMonth.TabIndex = 5;
@@ -292,6 +322,7 @@
             // pnlApartment3
             // 
             pnlApartment3.BackColor = Color.White;
+            pnlApartment3.Controls.Add(btnRent3);
             pnlApartment3.Controls.Add(lbl8500PerMonth);
             pnlApartment3.Controls.Add(pctSaveFill3);
             pnlApartment3.Controls.Add(pctSaveLine3);
@@ -301,14 +332,26 @@
             pnlApartment3.Name = "pnlApartment3";
             pnlApartment3.Size = new Size(1038, 78);
             pnlApartment3.TabIndex = 25;
-            pnlApartment3.Paint += pnlApartment3_Paint;
+            // 
+            // btnRent3
+            // 
+            btnRent3.BackColor = Color.DarkGreen;
+            btnRent3.FlatStyle = FlatStyle.Flat;
+            btnRent3.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnRent3.ForeColor = Color.White;
+            btnRent3.Location = new Point(827, 26);
+            btnRent3.Name = "btnRent3";
+            btnRent3.Size = new Size(106, 31);
+            btnRent3.TabIndex = 7;
+            btnRent3.Text = "Rent";
+            btnRent3.UseVisualStyleBackColor = false;
             // 
             // lbl8500PerMonth
             // 
             lbl8500PerMonth.AutoSize = true;
             lbl8500PerMonth.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
             lbl8500PerMonth.ForeColor = Color.DarkGreen;
-            lbl8500PerMonth.Location = new Point(791, 30);
+            lbl8500PerMonth.Location = new Point(671, 30);
             lbl8500PerMonth.Name = "lbl8500PerMonth";
             lbl8500PerMonth.Size = new Size(115, 21);
             lbl8500PerMonth.TabIndex = 6;
@@ -359,6 +402,7 @@
             // pnlApartment4
             // 
             pnlApartment4.BackColor = Color.White;
+            pnlApartment4.Controls.Add(btnRent4);
             pnlApartment4.Controls.Add(lbl11kPerMonth);
             pnlApartment4.Controls.Add(pctSaveFill4);
             pnlApartment4.Controls.Add(pctSaveLine4);
@@ -368,14 +412,26 @@
             pnlApartment4.Name = "pnlApartment4";
             pnlApartment4.Size = new Size(1038, 78);
             pnlApartment4.TabIndex = 25;
-            pnlApartment4.Paint += pnlApartment4_Paint;
+            // 
+            // btnRent4
+            // 
+            btnRent4.BackColor = Color.DarkGreen;
+            btnRent4.FlatStyle = FlatStyle.Flat;
+            btnRent4.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnRent4.ForeColor = Color.White;
+            btnRent4.Location = new Point(827, 24);
+            btnRent4.Name = "btnRent4";
+            btnRent4.Size = new Size(106, 31);
+            btnRent4.TabIndex = 8;
+            btnRent4.Text = "Rent";
+            btnRent4.UseVisualStyleBackColor = false;
             // 
             // lbl11kPerMonth
             // 
             lbl11kPerMonth.AutoSize = true;
             lbl11kPerMonth.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
             lbl11kPerMonth.ForeColor = Color.DarkGreen;
-            lbl11kPerMonth.Location = new Point(791, 28);
+            lbl11kPerMonth.Location = new Point(671, 28);
             lbl11kPerMonth.Name = "lbl11kPerMonth";
             lbl11kPerMonth.Size = new Size(118, 21);
             lbl11kPerMonth.TabIndex = 7;
@@ -517,5 +573,9 @@
         private Label lbl11kPerMonth;
         private Label label1;
         private Label label2;
+        private Button btnRent1;
+        private Button btnRent2;
+        private Button btnRent3;
+        private Button btnRent4;
     }
 }
