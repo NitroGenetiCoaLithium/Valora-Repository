@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -11,232 +12,66 @@ namespace Object_Oriented_Programming
 {
     public partial class Form3 : Form
     {
-        private bool isSaved = false;
+        // Save status for each apartment
+        private bool isSaved1 = false;
+        private bool isSaved2 = false;
+        private bool isSaved3 = false;
+        private bool isSaved4 = false;
+
+        // List of saved apartments
+        public static List<Panel> SavedProperties = new List<Panel>();
+
         public Form3()
         {
             InitializeComponent();
 
-            pctOutlineHeart.Visible = true;
-            pctheart_red.Visible = false;
-
-            pctOutlineHeart2.Visible = true;
-            pctheart_red2.Visible = false;
-
-            pctOutlineHeart3.Visible = true;
-            pctheart_red3.Visible = false;
-
-            pctOutlineHeart4.Visible = true;
-            pctheart_red4.Visible = false;
-
-            RoundPanel(pnlLandPgNeedHelp, 20);
-            RoundPanel1(pnlFeatured1, 20);
-            RoundPanel2(pnlFeatured2, 20);
-            RoundPanel3(pnlFeatured3, 20);
-            RoundPanel4(pnlFeatured4, 20);
-            RoundPanelPlaceHolder(pnlPlaceHolderofbarangay, 20);
-            RoundButton(btnContactUs, 10);
-            RoundButtonMessages(btnMessages, 10);
-            RoundButtonBookings(btnBookings, 10);
+            // Rounded picture box
             RoundPictureBox(pctFurnitureHome, 20);
+
+            // Rounded apartment panels
+            RoundPanel(pnlApartment1, 20);
+            RoundPanel(pnlApartment2, 20);
+            RoundPanel(pnlApartment3, 20);
+            RoundPanel(pnlApartment4, 20);
+
+            // Default save icon visibility
+            pctSaveLine1.Visible = true;
+            pctSaveFill1.Visible = false;
+
+            pctSaveLine2.Visible = true;
+            pctSaveFill2.Visible = false;
+
+            pctSaveLine3.Visible = true;
+            pctSaveFill3.Visible = false;
+
+            pctSaveLine4.Visible = true;
+            pctSaveFill4.Visible = false;
         }
 
+        // ROUND PANEL
         private void RoundPanel(Panel panel, int radius)
         {
             GraphicsPath path = new GraphicsPath();
 
-            int diameter = radius * 2;
-
-            path.AddArc(0, 0, diameter, diameter, 180, 90);
-            path.AddArc(panel.Width - diameter, 0,
-                diameter, diameter, 270, 90);
-            path.AddArc(panel.Width - diameter,
-                panel.Height - diameter,
-                diameter, diameter, 0, 90);
-            path.AddArc(0, panel.Height - diameter,
-                diameter, diameter, 90, 90);
+            path.AddArc(0, 0, radius, radius, 180, 90);
+            path.AddArc(panel.Width - radius, 0,
+                radius, radius, 270, 90);
+            path.AddArc(panel.Width - radius,
+                panel.Height - radius,
+                radius, radius, 0, 90);
+            path.AddArc(0, panel.Height - radius,
+                radius, radius, 90, 90);
 
             path.CloseFigure();
 
             panel.Region = new Region(path);
-            path.Dispose();
-        }
-
-        private void RoundPanel1(Panel panel, int radius)
-        {
-            GraphicsPath path = new GraphicsPath();
-
-            int diameter = radius * 2;
-
-            path.AddArc(0, 0, diameter, diameter, 180, 90);
-            path.AddArc(panel.Width - diameter, 0,
-                diameter, diameter, 270, 90);
-            path.AddArc(panel.Width - diameter,
-                panel.Height - diameter,
-                diameter, diameter, 0, 90);
-            path.AddArc(0, panel.Height - diameter,
-                diameter, diameter, 90, 90);
-
-            path.CloseFigure();
-
-            panel.Region = new Region(path);
-            path.Dispose();
-        }
-
-        private void RoundPanel2(Panel panel, int radius)
-        {
-            GraphicsPath path = new GraphicsPath();
-            int diameter = radius * 2;
-            path.AddArc(0, 0, diameter, diameter, 180, 90);
-            path.AddArc(panel.Width - diameter, 0,
-                diameter, diameter, 270, 90);
-            path.AddArc(panel.Width - diameter,
-                panel.Height - diameter,
-                diameter, diameter, 0, 90);
-            path.AddArc(0, panel.Height - diameter,
-                diameter, diameter, 90, 90);
-            path.CloseFigure();
-            panel.Region = new Region(path);
-            path.Dispose();
-        }
-
-        private void RoundPanel3(Panel panel, int radius)
-        {
-            GraphicsPath path = new GraphicsPath();
-            int diameter = radius * 2;
-            path.AddArc(0, 0, diameter, diameter, 180, 90);
-            path.AddArc(panel.Width - diameter, 0,
-                diameter, diameter, 270, 90);
-            path.AddArc(panel.Width - diameter,
-                panel.Height - diameter,
-                diameter, diameter, 0, 90);
-            path.AddArc(0, panel.Height - diameter,
-                diameter, diameter, 90, 90);
-            path.CloseFigure();
-            panel.Region = new Region(path);
-            path.Dispose();
-        }
-
-        private void RoundPanel4(Panel panel, int radius)
-        {
-            GraphicsPath path = new GraphicsPath();
-            int diameter = radius * 2;
-            path.AddArc(0, 0, diameter, diameter, 180, 90);
-            path.AddArc(panel.Width - diameter, 0,
-                diameter, diameter, 270, 90);
-            path.AddArc(panel.Width - diameter,
-                panel.Height - diameter,
-                diameter, diameter, 0, 90);
-            path.AddArc(0, panel.Height - diameter,
-                diameter, diameter, 90, 90);
-            path.CloseFigure();
-            panel.Region = new Region(path);
-            path.Dispose();
-        }
-
-        private void RoundPanelPlaceHolder(Panel panel, int radius)
-        {
-            GraphicsPath path = new GraphicsPath();
-            int diameter = radius * 2;
-            path.AddArc(0, 0, diameter, diameter, 180, 90);
-            path.AddArc(panel.Width - diameter, 0,
-                diameter, diameter, 270, 90);
-            path.AddArc(panel.Width - diameter,
-                panel.Height - diameter,
-                diameter, diameter, 0, 90);
-            path.AddArc(0, panel.Height - diameter,
-                diameter, diameter, 90, 90);
-            path.CloseFigure();
-            panel.Region = new Region(path);
-            path.Dispose();
-        }
-
-        // ROUND BUTTON
-        private void RoundButton(Button button, int radius)
-        {
-            GraphicsPath path = new GraphicsPath();
-
-            int diameter = radius * 2;
-
-            // Prevent radius from exceeding button height
-            diameter = Math.Min(diameter, button.Height);
-
-            path.AddArc(0, 0, diameter, diameter, 180, 90);
-            path.AddArc(button.Width - diameter, 0,
-                diameter, diameter, 270, 90);
-            path.AddArc(button.Width - diameter,
-                button.Height - diameter,
-                diameter, diameter, 0, 90);
-            path.AddArc(0, button.Height - diameter,
-                diameter, diameter, 90, 90);
-
-            path.CloseFigure();
-
-            button.Region = new Region(path);
-            button.FlatStyle = FlatStyle.Flat;
-            button.FlatAppearance.BorderSize = 0;
-
-            path.Dispose();
-        }
-
-        private void RoundButtonMessages(Button button, int radius)
-        {
-            GraphicsPath path = new GraphicsPath();
-
-            int diameter = radius * 2;
-
-            // Prevent radius from exceeding button height
-            diameter = Math.Min(diameter, button.Height);
-
-            path.AddArc(0, 0, diameter, diameter, 180, 90);
-            path.AddArc(button.Width - diameter, 0,
-                diameter, diameter, 270, 90);
-            path.AddArc(button.Width - diameter,
-                button.Height - diameter,
-                diameter, diameter, 0, 90);
-            path.AddArc(0, button.Height - diameter,
-                diameter, diameter, 90, 90);
-
-            path.CloseFigure();
-
-            button.Region = new Region(path);
-            button.FlatStyle = FlatStyle.Flat;
-            button.FlatAppearance.BorderSize = 0;
-
-            path.Dispose();
-        }
-
-        private void RoundButtonBookings(Button button, int radius)
-        {
-            GraphicsPath path = new GraphicsPath();
-
-            int diameter = radius * 2;
-
-            // Prevent radius from exceeding button height
-            diameter = Math.Min(diameter, button.Height);
-
-            path.AddArc(0, 0, diameter, diameter, 180, 90);
-            path.AddArc(button.Width - diameter, 0,
-                diameter, diameter, 270, 90);
-            path.AddArc(button.Width - diameter,
-                button.Height - diameter,
-                diameter, diameter, 0, 90);
-            path.AddArc(0, button.Height - diameter,
-                diameter, diameter, 90, 90);
-
-            path.CloseFigure();
-
-            button.Region = new Region(path);
-            button.FlatStyle = FlatStyle.Flat;
-            button.FlatAppearance.BorderSize = 0;
-
             path.Dispose();
         }
 
         // ROUND PICTUREBOX
         private void RoundPictureBox(PictureBox pictureBox, int radius)
         {
-            System.Drawing.Drawing2D.GraphicsPath path =
-                new System.Drawing.Drawing2D.GraphicsPath();
+            GraphicsPath path = new GraphicsPath();
 
             path.AddArc(0, 0, radius, radius, 180, 90);
             path.AddArc(pictureBox.Width - radius, 0,
@@ -253,7 +88,6 @@ namespace Object_Oriented_Programming
             path.Dispose();
         }
 
-
         private void Form3_Load(object sender, EventArgs e)
         {
 
@@ -267,79 +101,106 @@ namespace Object_Oriented_Programming
             this.Hide();
         }
 
-        private void btnBookings_Click(object sender, EventArgs e)
+        // GENERAL SAVE METHOD
+        private void ToggleSave(
+            Panel property,
+            PictureBox lineIcon,
+            PictureBox fillIcon,
+            ref bool isSaved)
+        {
+            if (isSaved == false)
+            {
+                if (!SavedProperties.Contains(property))
+                {
+                    SavedProperties.Add(property);
+                }
+
+                isSaved = true;
+
+                lineIcon.Visible = false;
+                fillIcon.Visible = true;
+            }
+            else
+            {
+                SavedProperties.Remove(property);
+
+                isSaved = false;
+
+                lineIcon.Visible = true;
+                fillIcon.Visible = false;
+            }
+        }
+
+        // APARTMENT 1
+        private void pctSaveLine1_Click(object sender, EventArgs e)
+        {
+            ToggleSave(pnlApartment1, pctSaveLine1,
+                pctSaveFill1, ref isSaved1);
+        }
+
+        private void pctSaveFill1_Click(object sender, EventArgs e)
+        {
+            ToggleSave(pnlApartment1, pctSaveLine1,
+                pctSaveFill1, ref isSaved1);
+        }
+
+        // APARTMENT 2
+        private void pctSaveLine2_Click(object sender, EventArgs e)
+        {
+            ToggleSave(pnlApartment2, pctSaveLine2,
+                pctSaveFill2, ref isSaved2);
+        }
+
+        private void pctSaveFill2_Click(object sender, EventArgs e)
+        {
+            ToggleSave(pnlApartment2, pctSaveLine2,
+                pctSaveFill2, ref isSaved2);
+        }
+
+        // APARTMENT 3
+        private void pctSaveLine3_Click(object sender, EventArgs e)
+        {
+            ToggleSave(pnlApartment3, pctSaveLine3,
+                pctSaveFill3, ref isSaved3);
+        }
+
+        private void pctSaveFill3_Click(object sender, EventArgs e)
+        {
+            ToggleSave(pnlApartment3, pctSaveLine3,
+                pctSaveFill3, ref isSaved3);
+        }
+
+        // APARTMENT 4
+        private void pctSaveLine4_Click(object sender, EventArgs e)
+        {
+            ToggleSave(pnlApartment4, pctSaveLine4,
+                pctSaveFill4, ref isSaved4);
+        }
+
+        private void pctSaveFill4_Click(object sender, EventArgs e)
+        {
+            ToggleSave(pnlApartment4, pctSaveLine4,
+                pctSaveFill4, ref isSaved4);
+        }
+
+        private void pnlApartment1_Paint(object sender, PaintEventArgs e)
         {
 
         }
 
-        private void lblGreenProperties_Click(object sender, EventArgs e)
+        private void pnlApartment2_Paint(object sender, PaintEventArgs e)
         {
 
         }
 
-        private void pctOutlineHeart_Click(object sender, EventArgs e)
+        private void pnlApartment3_Paint(object sender, PaintEventArgs e)
         {
-            isSaved = true;
 
-            pctOutlineHeart.Visible = false;
-            pctheart_red.Visible = true;
         }
 
-        private void pctheart_red_Click(object sender, EventArgs e)
+        private void pnlApartment4_Paint(object sender, PaintEventArgs e)
         {
-            isSaved = false;
 
-            pctheart_red.Visible = false;
-            pctOutlineHeart.Visible = true;
         }
-
-        private void pctOutlineHeart2_Click(object sender, EventArgs e)
-        {
-            isSaved = true;
-
-            pctOutlineHeart2.Visible = false;
-            pctheart_red2.Visible = true;
-        }
-
-        private void pctheart_red2_Click(object sender, EventArgs e)
-        {
-            isSaved = false;
-
-            pctheart_red2.Visible = false;
-            pctOutlineHeart2.Visible = true;
-        }
-
-        private void pctOutlineHeart3_Click(object sender, EventArgs e)
-        {
-            isSaved = true;
-
-            pctOutlineHeart3.Visible = false;
-            pctheart_red3.Visible = true;
-        }
-
-        private void pctheart_red3_Click(object sender, EventArgs e)
-        {
-            isSaved = false;
-
-            pctheart_red3.Visible = false;
-            pctOutlineHeart3.Visible = true;
-        }
-
-        private void pctOutlineHeart4_Click(object sender, EventArgs e)
-        {
-            isSaved = true;
-
-            pctOutlineHeart4.Visible = false;
-            pctheart_red4.Visible = true;
-        }
-
-        private void pctheart_red4_Click(object sender, EventArgs e)
-        {
-            isSaved = false;
-
-            pctheart_red4.Visible = false;
-            pctOutlineHeart4.Visible = true;
-        }
-
     }
 }

@@ -63,9 +63,29 @@ namespace Object_Oriented_Programming.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap _28e3514d97b5243da73e58e617bf94a0_removebg_preview {
+            get {
+                object obj = ResourceManager.GetObject("28e3514d97b5243da73e58e617bf94a0-removebg-preview", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap _5e6a7038_1ced_49a1_889f_c579b889d961_removebg_preview {
             get {
                 object obj = ResourceManager.GetObject("5e6a7038-1ced-49a1-889f-c579b889d961-removebg-preview", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap _7a5ab617_6068_48b8_8e21_8cf0411c7152_removebg_preview {
+            get {
+                object obj = ResourceManager.GetObject("7a5ab617-6068-48b8-8e21-8cf0411c7152-removebg-preview", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
