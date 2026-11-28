@@ -93,7 +93,7 @@
             // 
             // btnSignUpInLogIn
             // 
-            btnSignUpInLogIn.Location = new Point(168, 377);
+            btnSignUpInLogIn.Location = new Point(202, 377);
             btnSignUpInLogIn.Name = "btnSignUpInLogIn";
             btnSignUpInLogIn.Size = new Size(75, 23);
             btnSignUpInLogIn.TabIndex = 10;
@@ -104,7 +104,7 @@
             // lblDontHaveAnAccount
             // 
             lblDontHaveAnAccount.AutoSize = true;
-            lblDontHaveAnAccount.Location = new Point(31, 381);
+            lblDontHaveAnAccount.Location = new Point(65, 381);
             lblDontHaveAnAccount.Name = "lblDontHaveAnAccount";
             lblDontHaveAnAccount.Size = new Size(131, 15);
             lblDontHaveAnAccount.TabIndex = 9;
