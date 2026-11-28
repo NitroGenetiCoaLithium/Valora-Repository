@@ -93,6 +93,7 @@
             // 
             // btnSignUpInLogIn
             // 
+            btnSignUpInLogIn.ForeColor = Color.DarkGreen;
             btnSignUpInLogIn.Location = new Point(202, 377);
             btnSignUpInLogIn.Name = "btnSignUpInLogIn";
             btnSignUpInLogIn.Size = new Size(75, 23);
@@ -199,7 +200,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.DarkGreen;
+            BackColor = SystemColors.Control;
             ClientSize = new Size(1111, 637);
             Controls.Add(pnlLogIn);
             Controls.Add(pctLogIn);

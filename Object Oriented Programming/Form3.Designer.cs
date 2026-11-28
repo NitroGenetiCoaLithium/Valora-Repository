@@ -65,7 +65,7 @@
             pctSaveLine4 = new PictureBox();
             lblGumamelaStMarulas = new Label();
             lblModernApartment = new Label();
-            pictureBox1 = new PictureBox();
+            pctSettingsIcon = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)pctFurnitureHome).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pctSearchIcon).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pctLogo).BeginInit();
@@ -81,7 +81,7 @@
             pnlApartment4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pctSaveFill4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pctSaveLine4).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pctSettingsIcon).BeginInit();
             SuspendLayout();
             // 
             // lblLandPageValora
@@ -144,9 +144,9 @@
             // 
             // pnl1HomePage
             // 
-            pnl1HomePage.Location = new Point(-1, 977);
+            pnl1HomePage.Location = new Point(-4, 977);
             pnl1HomePage.Name = "pnl1HomePage";
-            pnl1HomePage.Size = new Size(1095, 32);
+            pnl1HomePage.Size = new Size(1099, 32);
             pnl1HomePage.TabIndex = 21;
             // 
             // pctLogo
@@ -479,15 +479,16 @@
             lblModernApartment.TabIndex = 2;
             lblModernApartment.Text = "Modern Apartment";
             // 
-            // pictureBox1
+            // pctSettingsIcon
             // 
-            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(1032, 27);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(40, 40);
-            pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBox1.TabIndex = 26;
-            pictureBox1.TabStop = false;
+            pctSettingsIcon.Image = (Image)resources.GetObject("pctSettingsIcon.Image");
+            pctSettingsIcon.Location = new Point(1032, 27);
+            pctSettingsIcon.Name = "pctSettingsIcon";
+            pctSettingsIcon.Size = new Size(40, 40);
+            pctSettingsIcon.SizeMode = PictureBoxSizeMode.StretchImage;
+            pctSettingsIcon.TabIndex = 26;
+            pctSettingsIcon.TabStop = false;
+            pctSettingsIcon.Click += pctSettingsIcon_Click;
             // 
             // Form3
             // 
@@ -496,7 +497,7 @@
             AutoScroll = true;
             BackColor = SystemColors.Control;
             ClientSize = new Size(1111, 637);
-            Controls.Add(pictureBox1);
+            Controls.Add(pctSettingsIcon);
             Controls.Add(pnlApartment4);
             Controls.Add(pnlApartment3);
             Controls.Add(pnlApartment2);
@@ -511,7 +512,6 @@
             Controls.Add(pctLogo);
             Name = "Form3";
             Text = "Form3";
-            Load += Form3_Load;
             ((System.ComponentModel.ISupportInitialize)pctFurnitureHome).EndInit();
             ((System.ComponentModel.ISupportInitialize)pctSearchIcon).EndInit();
             ((System.ComponentModel.ISupportInitialize)pctLogo).EndInit();
@@ -531,7 +531,7 @@
             pnlApartment4.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pctSaveFill4).EndInit();
             ((System.ComponentModel.ISupportInitialize)pctSaveLine4).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pctSettingsIcon).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -550,7 +550,7 @@
         private Panel pnlApartment3;
         private Panel pnlApartment4;
         private Panel pnlApartment5;
-        private PictureBox pictureBox1;
+        private PictureBox pctSettingsIcon;
         private Label lblSimpleApartment;
         private Label lblCozyApartmentUnit;
         private Label lblSpacious2RBUnit;
