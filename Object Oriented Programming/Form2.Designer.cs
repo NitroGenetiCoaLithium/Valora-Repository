@@ -53,6 +53,8 @@
             pctLogo = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)pctSignUp).BeginInit();
             pnlSignUp.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)picShowPassword2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picShowPassword3).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pctLogo).BeginInit();
             SuspendLayout();
             // 
@@ -199,7 +201,7 @@
             // 
             // btnLogIninSignUp
             // 
-            btnLogIninSignUp.Location = new Point(174, 528);
+            btnLogIninSignUp.Location = new Point(203, 530);
             btnLogIninSignUp.Name = "btnLogIninSignUp";
             btnLogIninSignUp.Size = new Size(75, 23);
             btnLogIninSignUp.TabIndex = 10;
@@ -210,7 +212,7 @@
             // lblAlreadyHaveAnAccount
             // 
             lblAlreadyHaveAnAccount.AutoSize = true;
-            lblAlreadyHaveAnAccount.Location = new Point(30, 532);
+            lblAlreadyHaveAnAccount.Location = new Point(59, 534);
             lblAlreadyHaveAnAccount.Name = "lblAlreadyHaveAnAccount";
             lblAlreadyHaveAnAccount.Size = new Size(142, 15);
             lblAlreadyHaveAnAccount.TabIndex = 9;
@@ -265,7 +267,7 @@
             // 
             lblSignUpValora.AutoSize = true;
             lblSignUpValora.Font = new Font("Georgia", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblSignUpValora.Location = new Point(136, 35);
+            lblSignUpValora.Location = new Point(136, 52);
             lblSignUpValora.Name = "lblSignUpValora";
             lblSignUpValora.Size = new Size(74, 25);
             lblSignUpValora.TabIndex = 0;
@@ -294,6 +296,8 @@
             ((System.ComponentModel.ISupportInitialize)pctSignUp).EndInit();
             pnlSignUp.ResumeLayout(false);
             pnlSignUp.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)picShowPassword2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picShowPassword3).EndInit();
             ((System.ComponentModel.ISupportInitialize)pctLogo).EndInit();
             ResumeLayout(false);
         }
