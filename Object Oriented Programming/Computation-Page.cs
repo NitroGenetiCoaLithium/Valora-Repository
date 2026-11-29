@@ -1,5 +1,5 @@
-﻿
-using System;
+﻿using System;
+using System.Drawing;
 using System.Globalization;
 using System.Windows.Forms;
 
@@ -10,17 +10,31 @@ namespace Object_Oriented_Programming
         private readonly string _propertyName;
         private readonly string _location;
         private readonly decimal _monthlyRent;
+        private readonly Rental_Computation_Validation _validator;
 
-        public Computation_Page() : this("Unit Name", "Unit Location", 8000m)
+        private Label _lblStartDate;
+        private DateTimePicker _dtpStartDate;
+
+        private Label _lblEndDate;
+        private DateTimePicker _dtpEndDate;
+
+        private Label _lblDailyRateHeading;
+        private Label _lblDailyRateValue;
+        private Label _lblStaySummaryInfo;
+
+        private bool _isSyncing = false;
+        private bool _isSyncingOccupants = false;
+
+        public Computation_Page()
+            : this("Unit Name", "Unit Location", 8000m)
         {
         }
-        private void pctBackIcon_Click(object sender, EventArgs e)
-        {
-            ReturnToHome();
-        }
+
         public Computation_Page(string propertyName, string location, decimal monthlyRent)
         {
             InitializeComponent();
+
+            _validator = new Rental_Computation_Validation();
 
             _propertyName = string.IsNullOrWhiteSpace(propertyName)
                 ? "Unit Name"
@@ -30,329 +44,546 @@ namespace Object_Oriented_Programming
                 ? "Unit Location"
                 : location.Trim();
 
-            _monthlyRent = monthlyRent < 0m ? 0m : monthlyRent;
+            _monthlyRent = Math.Max(0m, monthlyRent);
 
+            SetupRentalDateAndRateControls();
             DisplayPropertyDetails();
-            WireEvents();
+            SetupEvents();
+
+            _isSyncing = true;
+            try
+            {
+                _dtpStartDate.Value = DateTime.Today;
+                _dtpEndDate.Value = DateTime.Today.AddDays(6);
+                txtRentalDuration.Text = "7";
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
+
+            SetOccupantsText(1);
             Recalculate();
         }
 
-        // =========================
-        // CALENDAR EVENT
-        // =========================
-        private void cldMoveInDate_DateChanged(object sender, DateRangeEventArgs e)
+        private void SetupRentalDateAndRateControls()
         {
-            Recalculate();
+            cldMoveInDate.Visible = false;
+            lblMoveInDate.Visible = false;
+
+            lblRentalDuration.Text = "DURATION (DAYS)";
+            lblRentalDuration.Location = new Point(268, 52);
+            txtRentalDuration.Location = new Point(268, 70);
+            txtRentalDuration.Size = new Size(168, 24);
+            txtRentalDuration.MaxLength = 3;
+
+            lblNoOfOccupants.Location = new Point(268, 106);
+            txtNoOfOccupants.Location = new Point(268, 124);
+            txtNoOfOccupants.Size = new Size(168, 24);
+            txtNoOfOccupants.MaxLength = 1;
+
+            _lblStartDate = new Label
+            {
+                Name = "lblStartDate",
+                AutoSize = true,
+                Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0),
+                ForeColor = Color.DarkGreen,
+                Location = new Point(20, 52),
+                Text = "START OF RENTAL"
+            };
+
+            _dtpStartDate = new DateTimePicker
+            {
+                Name = "dtpStartDate",
+                Location = new Point(20, 70),
+                Size = new Size(215, 24),
+                Format = DateTimePickerFormat.Custom,
+                CustomFormat = "MMMM dd, yyyy",
+                MinDate = DateTime.Today,
+                Value = DateTime.Today,
+                ShowUpDown = false,
+                DropDownAlign = LeftRightAlignment.Left
+            };
+
+            _lblEndDate = new Label
+            {
+                Name = "lblEndDate",
+                AutoSize = true,
+                Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0),
+                ForeColor = Color.DarkGreen,
+                Location = new Point(20, 106),
+                Text = "END OF RENTAL"
+            };
+
+            _dtpEndDate = new DateTimePicker
+            {
+                Name = "dtpEndDate",
+                Location = new Point(20, 124),
+                Size = new Size(215, 24),
+                Format = DateTimePickerFormat.Custom,
+                CustomFormat = "MMMM dd, yyyy",
+                MinDate = DateTime.Today,
+                Value = DateTime.Today.AddDays(6),
+                ShowUpDown = false,
+                DropDownAlign = LeftRightAlignment.Left
+            };
+
+            _lblDailyRateHeading = new Label
+            {
+                Name = "lblDailyRateHeading",
+                AutoSize = true,
+                Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0),
+                ForeColor = Color.DarkGreen,
+                Location = new Point(20, 162),
+                Text = "DAILY RATE"
+            };
+
+            _lblDailyRateValue = new Label
+            {
+                Name = "lblDailyRateValue",
+                AutoSize = true,
+                Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0),
+                ForeColor = Color.Black,
+                Location = new Point(20, 180),
+                Text = "₱0.00/day"
+            };
+
+            _lblStaySummaryInfo = new Label
+            {
+                Name = "lblStaySummaryInfo",
+                AutoSize = true,
+                Font = new Font("Segoe UI", 8.5F, FontStyle.Regular, GraphicsUnit.Point, 0),
+                ForeColor = Color.DimGray,
+                Location = new Point(20, 208),
+                Text = ""
+            };
+
+            pnlRentalInfo.Controls.Add(_lblStartDate);
+            pnlRentalInfo.Controls.Add(_dtpStartDate);
+            pnlRentalInfo.Controls.Add(_lblEndDate);
+            pnlRentalInfo.Controls.Add(_dtpEndDate);
+            pnlRentalInfo.Controls.Add(_lblDailyRateHeading);
+            pnlRentalInfo.Controls.Add(_lblDailyRateValue);
+            pnlRentalInfo.Controls.Add(_lblStaySummaryInfo);
+
+            _dtpStartDate.ValueChanged += StartOrEndDate_Changed;
+            _dtpEndDate.ValueChanged += StartOrEndDate_Changed;
         }
 
-        // =========================
-        // COMPUTATION STRATEGY
-        // =========================
-        private PropertyListingBase CreateComputationStrategy(int durationMonths)
-        {
-            string rentText = _monthlyRent.ToString(CultureInfo.InvariantCulture);
-
-            return durationMonths >= 6
-                ? new ExtendedStayProperty(_propertyName, _location, rentText)
-                : new StandardFeaturedProperty(_propertyName, _location, rentText);
-        }
-
-        // =========================
-        // DISPLAY PROPERTY DETAILS
-        // =========================
         private void DisplayPropertyDetails()
         {
-            SetControlText("lblPropertyNameValue", _propertyName);
-            SetControlText("lblLocationValue", _location);
-            SetControlText("lblUnitMonthlyRentValue", FormatPeso(_monthlyRent) + "/month");
+            lblUnitName.Text = _propertyName;
+            lblUnitLocation.Text = _location;
+            lblUnitMonthlyRent.Text = FormatPeso(_monthlyRent) + "/month";
         }
 
-        // =========================
-        // CONNECT EVENTS
-        // =========================
-        private void WireEvents()
+        private void SetupEvents()
         {
-            TextBox txtDuration =
-                FindControl<TextBox>("txtRentalDuration");
+            txtRentalDuration.KeyPress += TxtRentalDuration_KeyPress;
+            txtRentalDuration.TextChanged += TxtRentalDuration_TextChanged;
+            txtRentalDuration.Leave += TxtRentalDuration_Leave;
 
-            TextBox txtOccupants =
-                FindControl<TextBox>("txtNumberOfOccupants");
+            txtNoOfOccupants.KeyPress += TxtNoOfOccupants_KeyPress;
+            txtNoOfOccupants.TextChanged += TxtNoOfOccupants_TextChanged;
+            txtNoOfOccupants.Leave += TxtNoOfOccupants_Leave;
 
-            MonthCalendar calMoveIn =
-                FindControl<MonthCalendar>("mcMoveInDate");
-
-            Button btnReserveAction =
-                FindControl<Button>("btnReserve");
-
-            // BACK ICON: pctBackIcon
-            Control backControl =
-                FindControlRecursive(this, "pctBackIcon");
-
-            if (backControl != null)
-            {
-                backControl.Click -= BackControl_Click;
-                backControl.Click += BackControl_Click;
-                backControl.Cursor = Cursors.Hand;
-            }
-
-            // RENTAL DURATION
-            if (txtDuration != null)
-            {
-                txtDuration.TextChanged -= RentalInput_Changed;
-                txtDuration.TextChanged += RentalInput_Changed;
-            }
-
-            // NUMBER OF OCCUPANTS
-            if (txtOccupants != null)
-            {
-                txtOccupants.TextChanged -= RentalInput_Changed;
-                txtOccupants.TextChanged += RentalInput_Changed;
-            }
-
-            // MOVE-IN DATE
-            if (calMoveIn != null)
-            {
-                calMoveIn.DateChanged -= MoveInDate_Changed;
-                calMoveIn.DateChanged += MoveInDate_Changed;
-            }
-
-            // RESERVE BUTTON
-            if (btnReserveAction != null)
-            {
-                btnReserveAction.Click -= ReserveButton_Click;
-                btnReserveAction.Click += ReserveButton_Click;
-            }
+            pctBackIcon.Cursor = Cursors.Hand;
+            pctSettingsIcon.Cursor = Cursors.Hand;
         }
 
-        // =========================
-        // INPUT EVENT HANDLERS
-        // =========================
-        private void RentalInput_Changed(object sender, EventArgs e)
+        private void TxtNoOfOccupants_KeyPress(object? sender, KeyPressEventArgs e)
         {
+            _validator.HandleOccupantsKeyPress(txtNoOfOccupants, e);
+        }
+
+        private void TxtNoOfOccupants_TextChanged(object? sender, EventArgs e)
+        {
+            if (_isSyncingOccupants) return;
+
+            string raw = txtNoOfOccupants.Text.Trim();
+            if (string.IsNullOrEmpty(raw))
+            {
+                Recalculate();
+                return;
+            }
+
+            if (!int.TryParse(raw, out int typedOccupants))
+            {
+                Recalculate();
+                return;
+            }
+
+            if (typedOccupants <= 0 || typedOccupants > Rental_Computation_Validation.MaxOccupants)
+            {
+                _validator.TryValidateOccupants(raw, out int validOccupants, out string errorMessage);
+
+                MessageBox.Show(
+                    errorMessage,
+                    typedOccupants <= 0 ? "Invalid Occupants (Minimum 1)" : "Exceeds Maximum Occupants (5)",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                SetOccupantsText(validOccupants);
+            }
+
             Recalculate();
         }
 
-        private void MoveInDate_Changed(object sender, DateRangeEventArgs e)
+        private void TxtNoOfOccupants_Leave(object? sender, EventArgs e)
         {
+            if (!_validator.TryValidateOccupants(txtNoOfOccupants.Text, out int validOccupants, out string errorMessage))
+            {
+                MessageBox.Show(
+                    errorMessage,
+                    "Invalid Number of Occupants",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                SetOccupantsText(validOccupants);
+                Recalculate();
+            }
+        }
+
+        private void SetOccupantsText(int value)
+        {
+            _isSyncingOccupants = true;
+            try
+            {
+                txtNoOfOccupants.Text = value.ToString(CultureInfo.InvariantCulture);
+                txtNoOfOccupants.SelectionStart = txtNoOfOccupants.Text.Length;
+            }
+            finally
+            {
+                _isSyncingOccupants = false;
+            }
+        }
+
+        private void StartOrEndDate_Changed(object? sender, EventArgs e)
+        {
+            if (_isSyncing) return;
+
+            DateTime start = _dtpStartDate.Value.Date;
+            DateTime end = _dtpEndDate.Value.Date;
+
+            if (!_validator.TryValidateDateRange(
+                    start,
+                    end,
+                    out DateTime correctedStart,
+                    out DateTime correctedEnd,
+                    out string errorMessage))
+            {
+                MessageBox.Show(
+                    errorMessage,
+                    "Invalid Rental Date Range",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                _isSyncing = true;
+                try
+                {
+                    _dtpStartDate.Value = correctedStart;
+                    _dtpEndDate.Value = correctedEnd;
+                    start = correctedStart;
+                    end = correctedEnd;
+                }
+                finally
+                {
+                    _isSyncing = false;
+                }
+            }
+
+            int days = _validator.GetRentalDays(start, end);
+            _isSyncing = true;
+            try
+            {
+                txtRentalDuration.Text = days.ToString(CultureInfo.InvariantCulture);
+                txtRentalDuration.SelectionStart = txtRentalDuration.Text.Length;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
+
             Recalculate();
         }
 
-        private void ReserveButton_Click(object sender, EventArgs e)
+        private void TxtRentalDuration_KeyPress(object? sender, KeyPressEventArgs e)
+        {
+            _validator.HandleDurationKeyPress(txtRentalDuration, e);
+        }
+
+        private void TxtRentalDuration_TextChanged(object? sender, EventArgs e)
+        {
+            if (_isSyncing) return;
+
+            string raw = txtRentalDuration.Text.Trim();
+            if (string.IsNullOrEmpty(raw))
+            {
+                Recalculate();
+                return;
+            }
+
+            if (!int.TryParse(raw, out int typedDays))
+            {
+                Recalculate();
+                return;
+            }
+
+            DateTime start = _dtpStartDate.Value.Date;
+
+            if (typedDays <= 0 || typedDays > Rental_Computation_Validation.MaxRentalDays)
+            {
+                _validator.TryValidateRentalDurationDays(raw, out int validDays, out string errorMessage);
+
+                MessageBox.Show(
+                    errorMessage,
+                    typedDays <= 0 ? "Zero Not Allowed" : "Exceeds 1 Year Limit (365 Days)",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                ApplyDaysToEndDate(start, validDays);
+                Recalculate();
+                return;
+            }
+
+            ApplyDaysToEndDate(start, typedDays);
+            Recalculate();
+        }
+
+        private void TxtRentalDuration_Leave(object? sender, EventArgs e)
+        {
+            DateTime start = _dtpStartDate.Value.Date;
+
+            if (string.IsNullOrWhiteSpace(txtRentalDuration.Text))
+            {
+                int currentDays = _validator.GetRentalDays(start, _dtpEndDate.Value.Date);
+                ApplyDaysToEndDate(start, currentDays);
+                Recalculate();
+                return;
+            }
+
+            if (!_validator.TryValidateRentalDurationDays(
+                    txtRentalDuration.Text,
+                    out int validDays,
+                    out string errorMessage))
+            {
+                MessageBox.Show(
+                    errorMessage,
+                    "Invalid Rental Duration",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                ApplyDaysToEndDate(start, validDays);
+                Recalculate();
+            }
+        }
+
+        private void ApplyDaysToEndDate(DateTime startDate, int days)
+        {
+            int safeDays = Math.Clamp(
+                days,
+                Rental_Computation_Validation.MinRentalDays,
+                Rental_Computation_Validation.MaxRentalDays);
+
+            DateTime newEndDate = startDate.Date.AddDays(safeDays - 1);
+            if (newEndDate < _dtpEndDate.MinDate)
+            {
+                newEndDate = _dtpEndDate.MinDate;
+            }
+
+            _isSyncing = true;
+            try
+            {
+                _dtpEndDate.Value = newEndDate;
+                txtRentalDuration.Text = safeDays.ToString(CultureInfo.InvariantCulture);
+                txtRentalDuration.SelectionStart = txtRentalDuration.Text.Length;
+            }
+            finally
+            {
+                _isSyncing = false;
+            }
+        }
+
+        private void cldMoveInDate_DateChanged(object? sender, DateRangeEventArgs e)
+        {
+            if (_isSyncing) return;
+            _dtpStartDate.Value = e.Start.Date;
+        }
+
+        private void Recalculate()
+        {
+            DateTime startDate = _dtpStartDate.Value.Date;
+            DateTime endDate = _dtpEndDate.Value.Date;
+
+            int days = _validator.GetRentalDays(startDate, endDate);
+            decimal dailyRate = _validator.GetDailyRate(_monthlyRent, startDate);
+
+            decimal stayFee = _validator.CalculateStayFee(_monthlyRent, startDate, days);
+            decimal securityDepositTotal = _validator.CalculateMonthlyDepositTotal(_monthlyRent, days, out _);
+            decimal advancePayment = _validator.CalculateFirstMonthAdvance(_monthlyRent, startDate, days);
+            decimal totalInitial = stayFee + securityDepositTotal + advancePayment;
+
+            _lblDailyRateValue.Text = $"{FormatPeso(dailyRate)}/day";
+            _lblStaySummaryInfo.Text =
+                $"Total stay: {days} {(days == 1 ? "day" : "days")} (Max: 1 year / 365 days)";
+
+            string dayWord = days == 1 ? "day" : "days";
+
+            lblMonthlyRentBreakdown.Text = $"Rental Fee ({days} {dayWord} × {FormatPeso(dailyRate)}/day)";
+            SetRightAlignedPrice(lblMonthRentPrice, FormatPeso(stayFee));
+
+            lblSecurityDeposit.Text = "Security Deposit (50% of Monthly Rate) (Every Month)";
+            SetRightAlignedPrice(lblSecurityDepositPrice, FormatPeso(securityDepositTotal));
+
+            lblAdvancePay.Text = "Advance Payment (First Month Only)";
+            SetRightAlignedPrice(lblAdvancePayPrice, FormatPeso(advancePayment));
+
+            SetRightAlignedPrice(lblTotalPrice, FormatPeso(totalInitial));
+        }
+
+        private void SetRightAlignedPrice(Label priceLabel, string formattedValue)
+        {
+            priceLabel.Text = formattedValue;
+            priceLabel.PerformLayout();
+            int rightMargin = 22;
+            int targetX = pnlPaymentBreakdown.ClientSize.Width - rightMargin - priceLabel.Width;
+            priceLabel.Location = new Point(Math.Max(22, targetX), priceLabel.Location.Y);
+        }
+
+        private void btnReserve_Click(object? sender, EventArgs e)
         {
             ShowReservationSummary();
         }
 
-        // =========================
-        // BACK TO HOME
-        // =========================
-        private void BackControl_Click(object sender, EventArgs e)
+        private void btnCancel_Click(object? sender, EventArgs e)
         {
             ReturnToHome();
         }
 
-        private void btnBackToHome_Click(object sender, EventArgs e)
+        private void pctSettingsIcon_Click(object? sender, EventArgs e)
+        {
+            // TODO: Open Settings_Page
+        }
+
+        private void pctBackIcon_Click(object? sender, EventArgs e)
         {
             ReturnToHome();
+        }
+
+        private void ShowReservationSummary()
+        {
+            DateTime startDate = _dtpStartDate.Value.Date;
+            DateTime endDate = _dtpEndDate.Value.Date;
+
+            if (!_validator.TryValidateDateRange(
+                    startDate,
+                    endDate,
+                    out DateTime correctedStart,
+                    out DateTime correctedEnd,
+                    out string dateError))
+            {
+                MessageBox.Show(dateError, "Invalid Rental Date Range", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                _isSyncing = true;
+                try
+                {
+                    _dtpStartDate.Value = correctedStart;
+                    _dtpEndDate.Value = correctedEnd;
+                }
+                finally
+                {
+                    _isSyncing = false;
+                }
+                ApplyDaysToEndDate(correctedStart, _validator.GetRentalDays(correctedStart, correctedEnd));
+                Recalculate();
+                return;
+            }
+
+            if (!_validator.TryValidateRentalDurationDays(
+                    txtRentalDuration.Text,
+                    out int validDays,
+                    out string durationError))
+            {
+                MessageBox.Show(durationError, "Invalid Rental Duration", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ApplyDaysToEndDate(startDate, validDays);
+                Recalculate();
+                txtRentalDuration.Focus();
+                return;
+            }
+
+            if (!_validator.TryValidateOccupants(txtNoOfOccupants.Text, out int occupants, out string occupantError))
+            {
+                MessageBox.Show(occupantError, "Invalid Number of Occupants", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                SetOccupantsText(occupants);
+                Recalculate();
+                txtNoOfOccupants.Focus();
+                return;
+            }
+
+            decimal dailyRate = _validator.GetDailyRate(_monthlyRent, startDate);
+            decimal stayFee = _validator.CalculateStayFee(_monthlyRent, startDate, validDays);
+            decimal securityDepositTotal = _validator.CalculateMonthlyDepositTotal(_monthlyRent, validDays, out _);
+            decimal advancePayment = _validator.CalculateFirstMonthAdvance(_monthlyRent, startDate, validDays);
+            decimal totalInitial = stayFee + securityDepositTotal + advancePayment;
+
+            string summary =
+                "PROPERTY RESERVATION SUMMARY\n\n" +
+                $"Property: {_propertyName}\n" +
+                $"Location: {_location}\n" +
+                $"Monthly Rent: {FormatPeso(_monthlyRent)}\n" +
+                $"Daily Rate: {FormatPeso(dailyRate)}/day\n" +
+                $"Start of Rental: {startDate:MMMM dd, yyyy}\n" +
+                $"End of Rental: {endDate:MMMM dd, yyyy}\n" +
+                $"Duration: {validDays} {(validDays == 1 ? "day" : "days")}\n" +
+                $"Occupants: {occupants}\n\n" +
+                $"Rental Fee: {FormatPeso(stayFee)}\n" +
+                $"Security Deposit (50% of Monthly Rate) (Every Month): {FormatPeso(securityDepositTotal)}\n" +
+                $"Advance Payment (First Month Only): {FormatPeso(advancePayment)}\n" +
+                $"Estimated Initial Payment: {FormatPeso(totalInitial)}\n\n" +
+                "Would you like to continue with this reservation?";
+
+            DialogResult result = MessageBox.Show(
+                summary,
+                "Confirm Reservation",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                MessageBox.Show(
+                    "Your reservation details have been confirmed for review.\n\n" +
+                    "Please coordinate with the property owner for the next steps.",
+                    "Reservation Details Confirmed",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
         }
 
         private void ReturnToHome()
         {
-            Form home = Application.OpenForms["Home_Page"];
-
-            if (home == null)
-                home = Application.OpenForms["HomePage"];
-
-            if (home == null)
-                home = Application.OpenForms["Form3"];
+            Form? home = Application.OpenForms["Form3"]
+                ?? Application.OpenForms["Home_Page"]
+                ?? Application.OpenForms["HomePage"];
 
             if (home != null && !home.IsDisposed)
             {
                 home.Show();
                 home.WindowState = FormWindowState.Normal;
                 home.Activate();
-
-                this.Hide();
+                Hide();
             }
             else
             {
                 MessageBox.Show(
-                    "Home Page is not currently open. Check the Home Page form name.",
+                    "The Home Page is not currently open.",
                     "Navigation Error",
                     MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning
-                );
+                    MessageBoxIcon.Warning);
             }
         }
 
-        // =========================
-        // RECALCULATE PAYMENT
-        // =========================
-        private void Recalculate()
-        {
-            TextBox txtDuration =
-                FindControl<TextBox>("txtRentalDuration");
-
-            TextBox txtOccupants =
-                FindControl<TextBox>("txtNumberOfOccupants");
-
-            int durationMonths = ParsePositiveInt(
-                txtDuration != null ? txtDuration.Text : "1", 1);
-
-            int occupants = ParsePositiveInt(
-                txtOccupants != null ? txtOccupants.Text : "1", 1);
-
-            PropertyListingBase strategy =
-                CreateComputationStrategy(durationMonths);
-
-            decimal totalInitial =
-                strategy.ComputeInitialPayment(durationMonths, occupants);
-
-            decimal monthlyRentAmount = _monthlyRent;
-            decimal securityDepositAmount = _monthlyRent;
-
-            decimal advancePaymentAmount =
-                totalInitial - monthlyRentAmount - securityDepositAmount;
-
-            if (advancePaymentAmount < 0m)
-                advancePaymentAmount = 0m;
-
-            SetControlText("label1", FormatPeso(monthlyRentAmount));
-            SetControlText("label2", FormatPeso(securityDepositAmount));
-            SetControlText("label3", FormatPeso(advancePaymentAmount));
-            SetControlText("lblTotalPrice", FormatPeso(totalInitial));
-        }
-
-        // =========================
-        // RESERVATION SUMMARY
-        // =========================
-        private void ShowReservationSummary()
-        {
-            TextBox txtDuration =
-                FindControl<TextBox>("txtRentalDuration");
-
-            TextBox txtOccupants =
-                FindControl<TextBox>("txtNumberOfOccupants");
-
-            MonthCalendar calMoveIn =
-                FindControl<MonthCalendar>("mcMoveInDate");
-
-            int durationMonths = ParsePositiveInt(
-                txtDuration != null ? txtDuration.Text : "1", 1);
-
-            int occupants = ParsePositiveInt(
-                txtOccupants != null ? txtOccupants.Text : "1", 1);
-
-            DateTime moveInDate =
-                calMoveIn != null
-                    ? calMoveIn.SelectionStart
-                    : DateTime.Today;
-
-            PropertyListingBase strategy =
-                CreateComputationStrategy(durationMonths);
-
-            decimal totalInitial =
-                strategy.ComputeInitialPayment(durationMonths, occupants);
-
-            MessageBox.Show(
-                $"Property: {_propertyName}\n" +
-                $"Location: {_location}\n" +
-                $"Monthly Rent: {FormatPeso(_monthlyRent)}\n" +
-                $"Rental Duration: {durationMonths} month(s)\n" +
-                $"Number of Occupants: {occupants}\n" +
-                $"Move-In Date: {moveInDate:MMM dd, yyyy}\n" +
-                $"Estimated Initial Payment: {FormatPeso(totalInitial)}",
-
-                "Reservation Summary",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information
-            );
-        }
-
-        // =========================
-        // CONTROL HELPER METHODS
-        // =========================
-        private void SetControlText(string controlName, string value)
-        {
-            Control found =
-                FindControlRecursive(this, controlName);
-
-            if (found != null)
-                found.Text = value;
-        }
-
-        private T FindControl<T>(string controlName) where T : Control
-        {
-            return FindControlRecursive(this, controlName) as T;
-        }
-
-        private static Control FindControlRecursive(Control parent, string name)
-        {
-            if (parent == null)
-                return null;
-
-            foreach (Control child in parent.Controls)
-            {
-                if (string.Equals(child.Name, name, StringComparison.Ordinal))
-                    return child;
-
-                Control nested =
-                    FindControlRecursive(child, name);
-
-                if (nested != null)
-                    return nested;
-            }
-
-            return null;
-        }
-
-        // =========================
-        // VALIDATION
-        // =========================
-        private static int ParsePositiveInt(string text, int fallback)
-        {
-            if (int.TryParse(
-                text != null ? text.Trim() : string.Empty,
-                out int value) && value > 0)
-            {
-                return value;
-            }
-
-            return fallback;
-        }
-
-        // =========================
-        // PESO FORMATTING
-        // =========================
         private static string FormatPeso(decimal amount)
         {
             return "₱" + amount.ToString("N2", CultureInfo.InvariantCulture);
-        }
-
-        private void pctSettingsIcon_Click(object sender, EventArgs e)
-        {
-            Setting settingsPage =
-                new Setting();
-
-            settingsPage.Show();
-            this.Hide();
-        }
-
-        private void btnCancel_Click(object sender, EventArgs e)
-        {
-            Form3 homePage =
-                new Form3();
-
-            homePage.Show();
-            this.Hide();
-        }
-
-        private void btnReserve_Click(object sender, EventArgs e)
-        {
-            Done_Page donePage =
-                new Done_Page();
-
-            donePage.Show();
-            this.Hide();
         }
     }
 }
