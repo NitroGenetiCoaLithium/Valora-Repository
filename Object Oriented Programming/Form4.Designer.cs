@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            textBox2 = new TextBox();
             textBox3 = new TextBox();
             textBox4 = new TextBox();
             comboBox1 = new ComboBox();
@@ -49,34 +48,24 @@
             label9 = new Label();
             comboBox2 = new ComboBox();
             label10 = new Label();
+            textBox2 = new TextBox();
             SuspendLayout();
-            // 
-            // textBox2
-            // 
-            textBox2.BackColor = Color.LimeGreen;
-            textBox2.Font = new Font("Georgia", 13F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            textBox2.Location = new Point(406, 47);
-            textBox2.MinimumSize = new Size(0, 40);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(307, 40);
-            textBox2.TabIndex = 2;
-            textBox2.Text = "        Rental Calculator";
-            textBox2.TextChanged += textBox2_TextChanged;
             // 
             // textBox3
             // 
-            textBox3.Location = new Point(922, 12);
+            textBox3.Location = new Point(901, 12);
             textBox3.Name = "textBox3";
             textBox3.Size = new Size(171, 31);
             textBox3.TabIndex = 3;
             textBox3.Text = "  Transaction History";
+            textBox3.TextChanged += textBox3_TextChanged;
             // 
             // textBox4
             // 
-            textBox4.Location = new Point(33, 93);
+            textBox4.Location = new Point(33, 49);
             textBox4.Multiline = true;
             textBox4.Name = "textBox4";
-            textBox4.Size = new Size(1038, 502);
+            textBox4.Size = new Size(1039, 529);
             textBox4.TabIndex = 4;
             // 
             // comboBox1
@@ -98,7 +87,7 @@
             // 
             // textBox6
             // 
-            textBox6.Location = new Point(597, 141);
+            textBox6.Location = new Point(615, 141);
             textBox6.Name = "textBox6";
             textBox6.Size = new Size(394, 31);
             textBox6.TabIndex = 7;
@@ -109,6 +98,7 @@
             label1.AutoSize = true;
             label1.BackColor = Color.MintCream;
             label1.Font = new Font("Segoe UI", 9F);
+            label1.ForeColor = Color.ForestGreen;
             label1.Location = new Point(69, 188);
             label1.Name = "label1";
             label1.Size = new Size(121, 25);
@@ -119,6 +109,7 @@
             // 
             label2.AutoSize = true;
             label2.BackColor = Color.MintCream;
+            label2.ForeColor = Color.ForestGreen;
             label2.Location = new Point(69, 453);
             label2.Name = "label2";
             label2.Size = new Size(53, 25);
@@ -153,6 +144,7 @@
             // 
             label5.AutoSize = true;
             label5.BackColor = Color.MintCream;
+            label5.ForeColor = Color.ForestGreen;
             label5.Location = new Point(69, 391);
             label5.Name = "label5";
             label5.Size = new Size(40, 25);
@@ -165,6 +157,7 @@
             label6.AutoSize = true;
             label6.BackColor = Color.MintCream;
             label6.Font = new Font("Segoe UI", 9F);
+            label6.ForeColor = Color.ForestGreen;
             label6.Location = new Point(69, 329);
             label6.Name = "label6";
             label6.Size = new Size(83, 25);
@@ -177,7 +170,8 @@
             label4.AutoSize = true;
             label4.BackColor = Color.MintCream;
             label4.Font = new Font("Segoe UI", 9F);
-            label4.Location = new Point(597, 113);
+            label4.ForeColor = Color.ForestGreen;
+            label4.Location = new Point(615, 113);
             label4.Name = "label4";
             label4.Size = new Size(162, 25);
             label4.TabIndex = 18;
@@ -199,6 +193,7 @@
             label7.AutoSize = true;
             label7.BackColor = Color.MintCream;
             label7.Font = new Font("Segoe UI", 9F);
+            label7.ForeColor = Color.ForestGreen;
             label7.Location = new Point(69, 111);
             label7.Name = "label7";
             label7.Size = new Size(49, 25);
@@ -229,6 +224,7 @@
             label9.AutoSize = true;
             label9.BackColor = Color.MintCream;
             label9.Font = new Font("Segoe UI", 14F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label9.ForeColor = Color.DarkGreen;
             label9.Location = new Point(66, 289);
             label9.Name = "label9";
             label9.Size = new Size(124, 38);
@@ -249,11 +245,24 @@
             label10.AutoSize = true;
             label10.BackColor = Color.MintCream;
             label10.Font = new Font("Segoe UI", 9F);
+            label10.ForeColor = Color.ForestGreen;
             label10.Location = new Point(615, 327);
             label10.Name = "label10";
             label10.Size = new Size(170, 25);
             label10.TabIndex = 25;
             label10.Text = "Discount (Optional):";
+            // 
+            // textBox2
+            // 
+            textBox2.Font = new Font("Segoe UI", 14F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            textBox2.ForeColor = Color.DarkGreen;
+            textBox2.Location = new Point(66, 49);
+            textBox2.Multiline = true;
+            textBox2.Name = "textBox2";
+            textBox2.Size = new Size(298, 50);
+            textBox2.TabIndex = 26;
+            textBox2.Text = " Rental Calculator";
+            textBox2.TextChanged += textBox2_TextChanged_1;
             // 
             // Form4
             // 
@@ -261,6 +270,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.DarkGreen;
             ClientSize = new Size(1105, 620);
+            Controls.Add(textBox2);
             Controls.Add(label10);
             Controls.Add(comboBox2);
             Controls.Add(label9);
@@ -281,7 +291,6 @@
             Controls.Add(comboBox1);
             Controls.Add(textBox4);
             Controls.Add(textBox3);
-            Controls.Add(textBox2);
             Name = "Form4";
             Text = "Form4";
             Load += Form4_Load;
@@ -290,7 +299,6 @@
         }
 
         #endregion
-        private TextBox textBox2;
         private TextBox textBox3;
         private TextBox textBox4;
         private ComboBox comboBox1;
@@ -311,5 +319,6 @@
         private Label label9;
         private ComboBox comboBox2;
         private Label label10;
+        private TextBox textBox2;
     }
 }
