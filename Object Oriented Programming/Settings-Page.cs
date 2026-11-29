@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 
@@ -187,6 +186,7 @@ namespace Object_Oriented_Programming
             if (result == DialogResult.Yes)
             {
                 DatabaseInitializer.LogoutUser();
+                RecordHistoryRepository.SyncActiveStatusWithLogInfos();
 
                 // FIND LOGIN FORM
                 Form1 loginForm =

@@ -549,12 +549,33 @@ namespace Object_Oriented_Programming
 
             if (result == DialogResult.Yes)
             {
+                var entry = new RecordHistoryEntry
+                {
+                    PropertyName = _propertyName,
+                    Location = _location,
+                    RentalDays = validDays,
+                    Occupants = occupants,
+                    TotalPrice = totalInitial
+                };
+
+                if (!RecordHistoryRepository.TrySaveRecord(entry, out string saveMessage))
+                {
+                    MessageBox.Show(
+                        saveMessage,
+                        "Unable to Save Record",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                    return;
+                }
+
                 MessageBox.Show(
                     "Your reservation details have been confirmed for review.\n\n" +
                     "Please coordinate with the property owner for the next steps.",
                     "Reservation Details Confirmed",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
+
+                ReturnToHome();
             }
         }
 
@@ -569,15 +590,13 @@ namespace Object_Oriented_Programming
                 home.Show();
                 home.WindowState = FormWindowState.Normal;
                 home.Activate();
-                Hide();
+                Close();
             }
             else
             {
-                MessageBox.Show(
-                    "The Home Page is not currently open.",
-                    "Navigation Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
+                Form3 createdHome = new Form3();
+                createdHome.Show();
+                Close();
             }
         }
 
