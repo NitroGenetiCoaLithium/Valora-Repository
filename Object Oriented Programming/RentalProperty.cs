@@ -5,8 +5,8 @@ namespace Object_Oriented_Programming
 {
     public abstract class PropertyListingBase
     {
-        private string _propertyName;
-        private string _location;
+        private string _propertyName = "Unit Name";
+        private string _location = "Unit Location";
         private decimal _monthlyRent;
 
         protected PropertyListingBase(string propertyName, string location, string rawRentText)

@@ -1,4 +1,7 @@
-﻿namespace Object_Oriented_Programming
+﻿using System.Drawing;
+using System.Windows.Forms;
+
+namespace Object_Oriented_Programming
 {
     partial class Form2
     {
@@ -325,11 +328,7 @@
         private TextBox txtUsername;
         private Label lblUsername;
         private PictureBox pctLogo;
-
         private PictureBox picShowPassword2;
-
         private PictureBox picShowPassword3;
-    
     }
-
 }

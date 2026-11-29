@@ -1,28 +1,40 @@
 ﻿using System;
-using System.Globalization;
 using System.Windows.Forms;
 
 namespace Object_Oriented_Programming
 {
-    public class Rental_Computation_Validation
+    public class RentalComputationBase
     {
         public const int MinRentalDays = 1;
         public const int MaxRentalDays = 365;
         public const int MinOccupants = 1;
         public const int MaxOccupants = 5;
 
+        private decimal _monthlyRent;
+
+        public decimal MonthlyRent
+        {
+            get => _monthlyRent;
+            set => _monthlyRent = Math.Max(0m, value);
+        }
+
+        protected RentalComputationBase(decimal monthlyRent = 0m)
+        {
+            MonthlyRent = monthlyRent;
+        }
+
         public int GetMaxDaysForMonth(DateTime date)
         {
             return DateTime.DaysInMonth(date.Year, date.Month);
         }
 
-        public decimal GetDailyRate(decimal monthlyRent, DateTime referenceDate)
+        public virtual decimal GetDailyRate(DateTime referenceDate)
         {
             int daysInMonth = GetMaxDaysForMonth(referenceDate);
-            if (daysInMonth <= 0 || monthlyRent <= 0m)
+            if (daysInMonth <= 0 || MonthlyRent <= 0m)
                 return 0m;
 
-            return Math.Round(monthlyRent / daysInMonth, 2, MidpointRounding.AwayFromZero);
+            return Math.Round(MonthlyRent / daysInMonth, 2, MidpointRounding.AwayFromZero);
         }
 
         public int GetRentalDays(DateTime startDate, DateTime endDate)
@@ -40,40 +52,56 @@ namespace Object_Oriented_Programming
             return Math.Clamp(months, 1, 12);
         }
 
-        public decimal CalculateStayFee(decimal monthlyRent, DateTime startDate, int rentalDays)
+        public virtual decimal CalculateStayFee(DateTime startDate, int rentalDays)
         {
-            if (monthlyRent <= 0m || rentalDays <= 0)
+            if (MonthlyRent <= 0m || rentalDays <= 0)
                 return 0m;
 
             if (rentalDays >= MaxRentalDays)
-                return Math.Round(monthlyRent * 12m, 2, MidpointRounding.AwayFromZero);
+                return Math.Round(MonthlyRent * 12m, 2, MidpointRounding.AwayFromZero);
 
-            decimal dailyRate = GetDailyRate(monthlyRent, startDate);
+            decimal dailyRate = GetDailyRate(startDate);
             return Math.Round(dailyRate * rentalDays, 2, MidpointRounding.AwayFromZero);
         }
 
-        public decimal CalculateMonthlyDepositTotal(decimal monthlyRent, int rentalDays, out int depositMonths)
+        public virtual decimal CalculateMonthlyDepositTotal(int rentalDays, out int depositMonths)
         {
             depositMonths = GetRentalMonthsCount(rentalDays);
-            if (monthlyRent <= 0m)
+            if (MonthlyRent <= 0m)
                 return 0m;
 
-            decimal perMonthDeposit = Math.Round(monthlyRent * 0.5m, 2, MidpointRounding.AwayFromZero);
+            decimal perMonthDeposit = Math.Round(MonthlyRent * 0.5m, 2, MidpointRounding.AwayFromZero);
             return Math.Round(perMonthDeposit * depositMonths, 2, MidpointRounding.AwayFromZero);
         }
 
-        public decimal CalculateFirstMonthAdvance(decimal monthlyRent, DateTime startDate, int rentalDays)
+        public virtual decimal CalculateFirstMonthAdvance(DateTime startDate, int rentalDays)
         {
-            if (monthlyRent <= 0m || rentalDays <= 0)
+            if (MonthlyRent <= 0m || rentalDays <= 0)
                 return 0m;
 
             int daysInFirstMonth = GetMaxDaysForMonth(startDate);
             if (rentalDays < daysInFirstMonth)
             {
-                return CalculateStayFee(monthlyRent, startDate, rentalDays);
+                return CalculateStayFee(startDate, rentalDays);
             }
 
-            return Math.Round(monthlyRent, 2, MidpointRounding.AwayFromZero);
+            return Math.Round(MonthlyRent, 2, MidpointRounding.AwayFromZero);
+        }
+
+        public decimal CalculateTotalInitialPayment(DateTime startDate, int rentalDays)
+        {
+            decimal stayFee = CalculateStayFee(startDate, rentalDays);
+            decimal depositTotal = CalculateMonthlyDepositTotal(rentalDays, out _);
+            decimal advancePayment = CalculateFirstMonthAdvance(startDate, rentalDays);
+            return stayFee + depositTotal + advancePayment;
+        }
+    }
+
+    public sealed class Rental_Computation_Validation : RentalComputationBase
+    {
+        public Rental_Computation_Validation(decimal monthlyRent = 0m)
+            : base(monthlyRent)
+        {
         }
 
         public bool TryValidateDateRange(

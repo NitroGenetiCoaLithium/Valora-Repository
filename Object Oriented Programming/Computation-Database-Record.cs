@@ -6,28 +6,76 @@ namespace Object_Oriented_Programming
 {
     public sealed class RecordHistoryEntry
     {
-        public string PropertyName { get; init; } = string.Empty;
-        public string Location { get; init; } = string.Empty;
-        public int RentalDays { get; init; }
-        public int Occupants { get; init; }
-        public decimal TotalPrice { get; init; }
+        private string _propertyName = string.Empty;
+        private string _location = string.Empty;
+        private int _rentalDays;
+        private int _occupants;
+        private decimal _totalPrice;
+
+        public string PropertyName
+        {
+            get => _propertyName;
+            init => _propertyName = value?.Trim() ?? string.Empty;
+        }
+
+        public string Location
+        {
+            get => _location;
+            init => _location = value?.Trim() ?? string.Empty;
+        }
+
+        public int RentalDays
+        {
+            get => _rentalDays;
+            init => _rentalDays = Math.Max(0, value);
+        }
+
+        public int Occupants
+        {
+            get => _occupants;
+            init => _occupants = Math.Max(0, value);
+        }
+
+        public decimal TotalPrice
+        {
+            get => _totalPrice;
+            init => _totalPrice = Math.Max(0m, value);
+        }
     }
 
-    public static class RecordHistoryRepository
+    public abstract class RentalRecordRepositoryBase
     {
-        private const string HistoryTableName = "tbl_RecordHistory";
+        protected string TableName { get; }
+        protected string ConnectionString { get; }
 
-        public static void EnsureHistoryTableReady()
+        protected RentalRecordRepositoryBase(string tableName, string connectionString)
+        {
+            TableName = tableName;
+            ConnectionString = connectionString;
+        }
+
+        public abstract void EnsureTableReady();
+        public abstract bool TrySaveRecord(RecordHistoryEntry entry, out string message);
+    }
+
+    public sealed class RecordHistoryRepository : RentalRecordRepositoryBase
+    {
+        public RecordHistoryRepository()
+            : base("tbl_RecordHistory", DatabaseInitializer.AppDbConnectionString)
+        {
+        }
+
+        public override void EnsureTableReady()
         {
             DatabaseInitializer.EnsureDatabaseReady();
 
-            using var connection = new SqlConnection(DatabaseInitializer.AppDbConnectionString);
+            using var connection = new SqlConnection(ConnectionString);
             connection.Open();
 
             string createTableSql = $"""
-                IF OBJECT_ID(N'[dbo].[{HistoryTableName}]', N'U') IS NULL
+                IF OBJECT_ID(N'[dbo].[{TableName}]', N'U') IS NULL
                 BEGIN
-                    CREATE TABLE [dbo].[{HistoryTableName}]
+                    CREATE TABLE [dbo].[{TableName}]
                     (
                         [id_record]     INT            IDENTITY(1,1) NOT NULL PRIMARY KEY,
                         [user_name]     VARCHAR(150)   NOT NULL,
@@ -40,10 +88,10 @@ namespace Object_Oriented_Programming
                         [reserved_at]   DATETIME2(0)   NOT NULL DEFAULT SYSDATETIME()
                     );
                 END
-                ELSE IF COL_LENGTH(N'[dbo].[{HistoryTableName}]', N'is_active') IS NULL
+                ELSE IF COL_LENGTH(N'[dbo].[{TableName}]', N'is_active') IS NULL
                 BEGIN
-                    ALTER TABLE [dbo].[{HistoryTableName}]
-                    ADD [is_active] BIT NOT NULL CONSTRAINT [DF_{HistoryTableName}_is_active] DEFAULT(1);
+                    ALTER TABLE [dbo].[{TableName}]
+                    ADD [is_active] BIT NOT NULL CONSTRAINT [DF_{TableName}_is_active] DEFAULT(1);
                 END
                 """;
 
@@ -51,11 +99,11 @@ namespace Object_Oriented_Programming
             command.ExecuteNonQuery();
         }
 
-        public static void SyncActiveStatusWithLogInfos()
+        public void SyncActiveStatusWithLogInfos()
         {
-            EnsureHistoryTableReady();
+            EnsureTableReady();
 
-            using var connection = new SqlConnection(DatabaseInitializer.AppDbConnectionString);
+            using var connection = new SqlConnection(ConnectionString);
             connection.Open();
 
             string syncSql = $"""
@@ -69,19 +117,19 @@ namespace Object_Oriented_Programming
                     ) THEN CAST(1 AS BIT)
                     ELSE CAST(0 AS BIT)
                 END
-                FROM [dbo].[{HistoryTableName}] h;
+                FROM [dbo].[{TableName}] h;
                 """;
 
             using var command = new SqlCommand(syncSql, connection);
             command.ExecuteNonQuery();
         }
 
-        public static string? GetActiveUserName()
+        public string? GetActiveUserName()
         {
             DatabaseInitializer.EnsureDatabaseReady();
             SyncActiveStatusWithLogInfos();
 
-            using var connection = new SqlConnection(DatabaseInitializer.AppDbConnectionString);
+            using var connection = new SqlConnection(ConnectionString);
             connection.Open();
 
             string sql = """
@@ -96,9 +144,9 @@ namespace Object_Oriented_Programming
             return result == null || result == DBNull.Value ? null : result.ToString();
         }
 
-        public static bool TrySaveRecord(RecordHistoryEntry entry, out string message)
+        public override bool TrySaveRecord(RecordHistoryEntry entry, out string message)
         {
-            EnsureHistoryTableReady();
+            EnsureTableReady();
 
             string? activeUserName = GetActiveUserName();
             if (string.IsNullOrWhiteSpace(activeUserName))
@@ -107,13 +155,13 @@ namespace Object_Oriented_Programming
                 return false;
             }
 
-            using var connection = new SqlConnection(DatabaseInitializer.AppDbConnectionString);
+            using var connection = new SqlConnection(ConnectionString);
             connection.Open();
 
             string upsertSql = $"""
-                IF EXISTS (SELECT 1 FROM [dbo].[{HistoryTableName}] WHERE [user_name] = @user_name)
+                IF EXISTS (SELECT 1 FROM [dbo].[{TableName}] WHERE [user_name] = @user_name)
                 BEGIN
-                    UPDATE [dbo].[{HistoryTableName}]
+                    UPDATE [dbo].[{TableName}]
                     SET
                         [property_name] = @property_name,
                         [location]      = @location,
@@ -126,7 +174,7 @@ namespace Object_Oriented_Programming
                 END
                 ELSE
                 BEGIN
-                    INSERT INTO [dbo].[{HistoryTableName}]
+                    INSERT INTO [dbo].[{TableName}]
                     (
                         [user_name],
                         [property_name],
