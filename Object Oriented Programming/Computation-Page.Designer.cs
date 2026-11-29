@@ -57,6 +57,7 @@ namespace Object_Oriented_Programming
             lblMoveInDate = new Label();
             lblRentalInformation = new Label();
             pnlPaymentBreakdown = new Panel();
+            btnCancel = new Button();
             btnReserve = new Button();
             lblTotalPrice = new Label();
             lblMessageEntimatedInitialPay = new Label();
@@ -118,6 +119,7 @@ namespace Object_Oriented_Programming
             pctSettingsIcon.SizeMode = PictureBoxSizeMode.StretchImage;
             pctSettingsIcon.TabIndex = 41;
             pctSettingsIcon.TabStop = false;
+            pctSettingsIcon.Click += pctSettingsIcon_Click;
             // 
             // lblGreenComputation
             // 
@@ -340,6 +342,7 @@ namespace Object_Oriented_Programming
             // pnlPaymentBreakdown
             // 
             pnlPaymentBreakdown.BackColor = Color.White;
+            pnlPaymentBreakdown.Controls.Add(btnCancel);
             pnlPaymentBreakdown.Controls.Add(btnReserve);
             pnlPaymentBreakdown.Controls.Add(lblTotalPrice);
             pnlPaymentBreakdown.Controls.Add(lblMessageEntimatedInitialPay);
@@ -357,18 +360,33 @@ namespace Object_Oriented_Programming
             pnlPaymentBreakdown.Size = new Size(936, 307);
             pnlPaymentBreakdown.TabIndex = 47;
             // 
+            // btnCancel
+            // 
+            btnCancel.BackColor = Color.White;
+            btnCancel.FlatStyle = FlatStyle.Flat;
+            btnCancel.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnCancel.ForeColor = Color.DarkGreen;
+            btnCancel.Location = new Point(18, 259);
+            btnCancel.Name = "btnCancel";
+            btnCancel.Size = new Size(443, 36);
+            btnCancel.TabIndex = 19;
+            btnCancel.Text = "Cancel";
+            btnCancel.UseVisualStyleBackColor = false;
+            btnCancel.Click += btnCancel_Click;
+            // 
             // btnReserve
             // 
             btnReserve.BackColor = Color.DarkGreen;
             btnReserve.FlatStyle = FlatStyle.Flat;
             btnReserve.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnReserve.ForeColor = Color.White;
-            btnReserve.Location = new Point(26, 259);
+            btnReserve.Location = new Point(468, 259);
             btnReserve.Name = "btnReserve";
-            btnReserve.Size = new Size(883, 36);
+            btnReserve.Size = new Size(443, 36);
             btnReserve.TabIndex = 18;
             btnReserve.Text = "Reserve";
             btnReserve.UseVisualStyleBackColor = false;
+            btnReserve.Click += btnReserve_Click;
             // 
             // lblTotalPrice
             // 
@@ -563,29 +581,6 @@ namespace Object_Oriented_Programming
         private Label lblTotalPrice;
         private Label lblMessageEntimatedInitialPay;
         private Panel panel1;
-
-        private Label label1;
-
-        private Label label2;
-
-        private Label label3;
-
-        private Label lblLocationValue;
-
-        private Label lblPropertyNameValue;
-
-        private Label lblUnitMonthlyRentValue;
-
-        private Panel pnlPaymentBreakdown_Paint;
-
-        private TextBox txtNumberOfOccupants;
-
-        private MonthCalendar mcMoveInDate;
-
-        private MonthCalendar mcRentalMoveInDate;
-
-      
-        
-
+        private Button btnCancel;
     }
 }

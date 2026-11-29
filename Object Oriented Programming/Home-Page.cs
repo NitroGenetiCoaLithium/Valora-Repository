@@ -186,9 +186,49 @@ namespace Object_Oriented_Programming
             this.Hide();
         }
 
-        private void btnLogOut_Click(object sender, EventArgs e) => NavigateTo(new Form1());
-        private void pctFavoritesIcon_Click(object sender, EventArgs e) => NavigateTo(new Saved_Appartment_page());
-        private void btnSavedProperties_Click(object sender, EventArgs e) => NavigateTo(new Saved_Appartment_page());
-        private void pctSettingsIcon_Click(object sender, EventArgs e) => NavigateTo(new Setting());
+        private void btnRent1_Click(object sender, EventArgs e)
+        {
+            Computation_Page computationRentPage =
+                new Computation_Page();
+
+            computationRentPage.Show();
+            this.Hide();
+        }
+
+        private void btnRent2_Click(object sender, EventArgs e)
+        {
+            Computation_Page computationRentPage =
+                new Computation_Page();
+
+            computationRentPage.Show();
+            this.Hide();
+        }
+
+        private void btnRent3_Click(object sender, EventArgs e)
+        {
+            Computation_Page computationRentPage =
+                new Computation_Page();
+
+            computationRentPage.Show();
+            this.Hide();
+        }
+
+        private void btnRent4_Click(object sender, EventArgs e)
+        {
+            Computation_Page computationRentPage =
+                new Computation_Page();
+
+            computationRentPage.Show();
+            this.Hide();
+        }
+
+        private void btnRentalHistory_Click(object sender, EventArgs e)
+        {
+            History_Page historyPage =
+                new History_Page();
+
+            historyPage.Show();
+            this.Hide();
+        }
     }
 }
