@@ -144,6 +144,7 @@
             // 
             // pnl1HomePage
             // 
+            pnl1HomePage.BackColor = Color.Transparent;
             pnl1HomePage.Location = new Point(-4, 977);
             pnl1HomePage.Name = "pnl1HomePage";
             pnl1HomePage.Size = new Size(1099, 32);

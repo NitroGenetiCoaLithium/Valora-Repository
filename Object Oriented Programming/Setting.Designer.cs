@@ -62,6 +62,7 @@
             // 
             // pctSearchIcon
             // 
+            pctSearchIcon.BackColor = Color.Transparent;
             pctSearchIcon.Image = Properties.Resources.pngtree_illustration_of_a_simple_magnifying_glass_icon_research_tool_magnifying_vector_png_image_12700281;
             pctSearchIcon.Location = new Point(892, 37);
             pctSearchIcon.Name = "pctSearchIcon";
@@ -89,6 +90,7 @@
             // 
             // pctLogo
             // 
+            pctLogo.BackColor = Color.Transparent;
             pctLogo.Image = (Image)resources.GetObject("pctLogo.Image");
             pctLogo.Location = new Point(13, 18);
             pctLogo.Name = "pctLogo";
@@ -99,6 +101,7 @@
             // 
             // pctHomeIcon
             // 
+            pctHomeIcon.BackColor = Color.Transparent;
             pctHomeIcon.Image = (Image)resources.GetObject("pctHomeIcon.Image");
             pctHomeIcon.Location = new Point(1032, 27);
             pctHomeIcon.Name = "pctHomeIcon";
