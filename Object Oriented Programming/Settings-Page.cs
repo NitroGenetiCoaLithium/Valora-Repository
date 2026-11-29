@@ -216,5 +216,14 @@ namespace Object_Oriented_Programming
                 this.Close();
             }
         }
+
+        private void btnEditProfile_Click(object sender, EventArgs e)
+        {
+            Edit_Profile_Page editProfilePage =
+                new Edit_Profile_Page();
+
+            editProfilePage.Show();
+            this.Hide();
+        }
     }
 }

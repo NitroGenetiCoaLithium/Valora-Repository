@@ -191,6 +191,7 @@
             btnEditProfile.TabIndex = 1;
             btnEditProfile.Text = "Edit Profile";
             btnEditProfile.UseVisualStyleBackColor = false;
+            btnEditProfile.Click += btnEditProfile_Click;
             // 
             // lblAccountSettings
             // 
