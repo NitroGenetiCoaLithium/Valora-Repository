@@ -55,6 +55,9 @@
             lblMoveInDate = new Label();
             lblRentalInformation = new Label();
             pnlPaymentBreakdown = new Panel();
+            btnReserve = new Button();
+            lblTotalPrice = new Label();
+            lblMessageEntimatedInitialPay = new Label();
             lblEstimatedInitialPayment = new Label();
             lblAdvancePayPrice = new Label();
             lblSecurityDepositPrice = new Label();
@@ -64,9 +67,6 @@
             lblMonthlyRentBreakdown = new Label();
             lblPaymentBreakdown = new Label();
             lblLinePaymentBreakdown = new Label();
-            lblMessageEntimatedInitialPay = new Label();
-            lblTotalPrice = new Label();
-            btnReserve = new Button();
             panel1 = new Panel();
             ((System.ComponentModel.ISupportInitialize)pctBackIcon).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pctSettingsIcon).BeginInit();
@@ -277,6 +277,7 @@
             cldMoveInDate.Location = new Point(20, 82);
             cldMoveInDate.Name = "cldMoveInDate";
             cldMoveInDate.TabIndex = 12;
+            cldMoveInDate.DateChanged += cldMoveInDate_DateChanged;
             // 
             // txtRentalDuration
             // 
@@ -353,6 +354,39 @@
             pnlPaymentBreakdown.Size = new Size(936, 307);
             pnlPaymentBreakdown.TabIndex = 47;
             pnlPaymentBreakdown.Paint += pnlPaymentBreakdown_Paint;
+            // 
+            // btnReserve
+            // 
+            btnReserve.BackColor = Color.DarkGreen;
+            btnReserve.FlatStyle = FlatStyle.Flat;
+            btnReserve.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnReserve.ForeColor = Color.White;
+            btnReserve.Location = new Point(26, 259);
+            btnReserve.Name = "btnReserve";
+            btnReserve.Size = new Size(883, 36);
+            btnReserve.TabIndex = 18;
+            btnReserve.Text = "Reserve";
+            btnReserve.UseVisualStyleBackColor = false;
+            // 
+            // lblTotalPrice
+            // 
+            lblTotalPrice.AutoSize = true;
+            lblTotalPrice.Font = new Font("Segoe UI Semibold", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTotalPrice.Location = new Point(799, 193);
+            lblTotalPrice.Name = "lblTotalPrice";
+            lblTotalPrice.Size = new Size(112, 30);
+            lblTotalPrice.TabIndex = 17;
+            lblTotalPrice.Text = "Total Price";
+            // 
+            // lblMessageEntimatedInitialPay
+            // 
+            lblMessageEntimatedInitialPay.AutoSize = true;
+            lblMessageEntimatedInitialPay.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblMessageEntimatedInitialPay.Location = new Point(22, 214);
+            lblMessageEntimatedInitialPay.Name = "lblMessageEntimatedInitialPay";
+            lblMessageEntimatedInitialPay.Size = new Size(438, 17);
+            lblMessageEntimatedInitialPay.TabIndex = 16;
+            lblMessageEntimatedInitialPay.Text = "Illustrative computation only. Actual terms depend on the property owner.";
             // 
             // lblEstimatedInitialPayment
             // 
@@ -444,39 +478,6 @@
             lblLinePaymentBreakdown.Size = new Size(942, 15);
             lblLinePaymentBreakdown.TabIndex = 8;
             lblLinePaymentBreakdown.Text = "___________________________________________________________________________________________________________________________________________________________________________________________";
-            // 
-            // lblMessageEntimatedInitialPay
-            // 
-            lblMessageEntimatedInitialPay.AutoSize = true;
-            lblMessageEntimatedInitialPay.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblMessageEntimatedInitialPay.Location = new Point(22, 214);
-            lblMessageEntimatedInitialPay.Name = "lblMessageEntimatedInitialPay";
-            lblMessageEntimatedInitialPay.Size = new Size(438, 17);
-            lblMessageEntimatedInitialPay.TabIndex = 16;
-            lblMessageEntimatedInitialPay.Text = "Illustrative computation only. Actual terms depend on the property owner.";
-            // 
-            // lblTotalPrice
-            // 
-            lblTotalPrice.AutoSize = true;
-            lblTotalPrice.Font = new Font("Segoe UI Semibold", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTotalPrice.Location = new Point(799, 193);
-            lblTotalPrice.Name = "lblTotalPrice";
-            lblTotalPrice.Size = new Size(112, 30);
-            lblTotalPrice.TabIndex = 17;
-            lblTotalPrice.Text = "Total Price";
-            // 
-            // btnReserve
-            // 
-            btnReserve.BackColor = Color.DarkGreen;
-            btnReserve.FlatStyle = FlatStyle.Flat;
-            btnReserve.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnReserve.ForeColor = Color.White;
-            btnReserve.Location = new Point(26, 259);
-            btnReserve.Name = "btnReserve";
-            btnReserve.Size = new Size(883, 36);
-            btnReserve.TabIndex = 18;
-            btnReserve.Text = "Reserve";
-            btnReserve.UseVisualStyleBackColor = false;
             // 
             // panel1
             // 
