@@ -1,4 +1,6 @@
-﻿namespace Object_Oriented_Programming
+﻿using System.Globalization;
+
+namespace Object_Oriented_Programming
 {
     partial class Computation_Page
     {
@@ -95,6 +97,7 @@
             pctBackIcon.SizeMode = PictureBoxSizeMode.StretchImage;
             pctBackIcon.TabIndex = 43;
             pctBackIcon.TabStop = false;
+            pctBackIcon.Click += pctBackIcon_Click;
             // 
             // lblBacktoHome
             // 
@@ -353,7 +356,6 @@
             pnlPaymentBreakdown.Name = "pnlPaymentBreakdown";
             pnlPaymentBreakdown.Size = new Size(936, 307);
             pnlPaymentBreakdown.TabIndex = 47;
-            pnlPaymentBreakdown.Paint += pnlPaymentBreakdown_Paint;
             // 
             // btnReserve
             // 
@@ -561,5 +563,29 @@
         private Label lblTotalPrice;
         private Label lblMessageEntimatedInitialPay;
         private Panel panel1;
+
+        private Label label1;
+
+        private Label label2;
+
+        private Label label3;
+
+        private Label lblLocationValue;
+
+        private Label lblPropertyNameValue;
+
+        private Label lblUnitMonthlyRentValue;
+
+        private Panel pnlPaymentBreakdown_Paint;
+
+        private TextBox txtNumberOfOccupants;
+
+        private MonthCalendar mcMoveInDate;
+
+        private MonthCalendar mcRentalMoveInDate;
+
+      
+        
+
     }
 }
