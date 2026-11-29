@@ -11,6 +11,7 @@ namespace Object_Oriented_Programming
         private readonly string _location;
         private readonly decimal _monthlyRent;
         private readonly Rental_Computation_Validation _validator;
+        private readonly RecordHistoryRepository _historyRepository;
 
         private Label _lblStartDate;
         private DateTimePicker _dtpStartDate;
@@ -34,8 +35,6 @@ namespace Object_Oriented_Programming
         {
             InitializeComponent();
 
-            _validator = new Rental_Computation_Validation();
-
             _propertyName = string.IsNullOrWhiteSpace(propertyName)
                 ? "Unit Name"
                 : propertyName.Trim();
@@ -45,6 +44,8 @@ namespace Object_Oriented_Programming
                 : location.Trim();
 
             _monthlyRent = Math.Max(0m, monthlyRent);
+            _validator = new Rental_Computation_Validation(_monthlyRent);
+            _historyRepository = new RecordHistoryRepository();
 
             SetupRentalDateAndRateControls();
             DisplayPropertyDetails();
@@ -201,19 +202,13 @@ namespace Object_Oriented_Programming
             if (_isSyncingOccupants) return;
 
             string raw = txtNoOfOccupants.Text.Trim();
-            if (string.IsNullOrEmpty(raw))
+            if (string.IsNullOrEmpty(raw) || !int.TryParse(raw, out int typedOccupants))
             {
                 Recalculate();
                 return;
             }
 
-            if (!int.TryParse(raw, out int typedOccupants))
-            {
-                Recalculate();
-                return;
-            }
-
-            if (typedOccupants <= 0 || typedOccupants > Rental_Computation_Validation.MaxOccupants)
+            if (typedOccupants <= 0 || typedOccupants > RentalComputationBase.MaxOccupants)
             {
                 _validator.TryValidateOccupants(raw, out int validOccupants, out string errorMessage);
 
@@ -317,13 +312,7 @@ namespace Object_Oriented_Programming
             if (_isSyncing) return;
 
             string raw = txtRentalDuration.Text.Trim();
-            if (string.IsNullOrEmpty(raw))
-            {
-                Recalculate();
-                return;
-            }
-
-            if (!int.TryParse(raw, out int typedDays))
+            if (string.IsNullOrEmpty(raw) || !int.TryParse(raw, out int typedDays))
             {
                 Recalculate();
                 return;
@@ -331,7 +320,7 @@ namespace Object_Oriented_Programming
 
             DateTime start = _dtpStartDate.Value.Date;
 
-            if (typedDays <= 0 || typedDays > Rental_Computation_Validation.MaxRentalDays)
+            if (typedDays <= 0 || typedDays > RentalComputationBase.MaxRentalDays)
             {
                 _validator.TryValidateRentalDurationDays(raw, out int validDays, out string errorMessage);
 
@@ -382,8 +371,8 @@ namespace Object_Oriented_Programming
         {
             int safeDays = Math.Clamp(
                 days,
-                Rental_Computation_Validation.MinRentalDays,
-                Rental_Computation_Validation.MaxRentalDays);
+                RentalComputationBase.MinRentalDays,
+                RentalComputationBase.MaxRentalDays);
 
             DateTime newEndDate = startDate.Date.AddDays(safeDays - 1);
             if (newEndDate < _dtpEndDate.MinDate)
@@ -404,24 +393,18 @@ namespace Object_Oriented_Programming
             }
         }
 
-        private void cldMoveInDate_DateChanged(object? sender, DateRangeEventArgs e)
-        {
-            if (_isSyncing) return;
-            _dtpStartDate.Value = e.Start.Date;
-        }
-
         private void Recalculate()
         {
             DateTime startDate = _dtpStartDate.Value.Date;
             DateTime endDate = _dtpEndDate.Value.Date;
 
             int days = _validator.GetRentalDays(startDate, endDate);
-            decimal dailyRate = _validator.GetDailyRate(_monthlyRent, startDate);
+            decimal dailyRate = _validator.GetDailyRate(startDate);
 
-            decimal stayFee = _validator.CalculateStayFee(_monthlyRent, startDate, days);
-            decimal securityDepositTotal = _validator.CalculateMonthlyDepositTotal(_monthlyRent, days, out _);
-            decimal advancePayment = _validator.CalculateFirstMonthAdvance(_monthlyRent, startDate, days);
-            decimal totalInitial = stayFee + securityDepositTotal + advancePayment;
+            decimal stayFee = _validator.CalculateStayFee(startDate, days);
+            decimal securityDepositTotal = _validator.CalculateMonthlyDepositTotal(days, out _);
+            decimal advancePayment = _validator.CalculateFirstMonthAdvance(startDate, days);
+            decimal totalInitial = _validator.CalculateTotalInitialPayment(startDate, days);
 
             _lblDailyRateValue.Text = $"{FormatPeso(dailyRate)}/day";
             _lblStaySummaryInfo.Text =
@@ -458,11 +441,6 @@ namespace Object_Oriented_Programming
         private void btnCancel_Click(object? sender, EventArgs e)
         {
             ReturnToHome();
-        }
-
-        private void pctSettingsIcon_Click(object? sender, EventArgs e)
-        {
-            // TODO: Open Settings_Page
         }
 
         private void pctBackIcon_Click(object? sender, EventArgs e)
@@ -519,11 +497,11 @@ namespace Object_Oriented_Programming
                 return;
             }
 
-            decimal dailyRate = _validator.GetDailyRate(_monthlyRent, startDate);
-            decimal stayFee = _validator.CalculateStayFee(_monthlyRent, startDate, validDays);
-            decimal securityDepositTotal = _validator.CalculateMonthlyDepositTotal(_monthlyRent, validDays, out _);
-            decimal advancePayment = _validator.CalculateFirstMonthAdvance(_monthlyRent, startDate, validDays);
-            decimal totalInitial = stayFee + securityDepositTotal + advancePayment;
+            decimal dailyRate = _validator.GetDailyRate(startDate);
+            decimal stayFee = _validator.CalculateStayFee(startDate, validDays);
+            decimal securityDepositTotal = _validator.CalculateMonthlyDepositTotal(validDays, out _);
+            decimal advancePayment = _validator.CalculateFirstMonthAdvance(startDate, validDays);
+            decimal totalInitial = _validator.CalculateTotalInitialPayment(startDate, validDays);
 
             string summary =
                 "PROPERTY RESERVATION SUMMARY\n\n" +
@@ -558,7 +536,7 @@ namespace Object_Oriented_Programming
                     TotalPrice = totalInitial
                 };
 
-                if (!RecordHistoryRepository.TrySaveRecord(entry, out string saveMessage))
+                if (!_historyRepository.TrySaveRecord(entry, out string saveMessage))
                 {
                     MessageBox.Show(
                         saveMessage,

@@ -1,4 +1,6 @@
-﻿using System.Globalization;
+﻿using System;
+using System.Drawing;
+using System.Windows.Forms;
 
 namespace Object_Oriented_Programming
 {
@@ -502,14 +504,12 @@ namespace Object_Oriented_Programming
             // 
             // pctSettingsIcon
             // 
-            pctSettingsIcon.Image = (Image)resources.GetObject("pctSettingsIcon.Image");
-            pctSettingsIcon.Location = new Point(1032, 27);
+            pctSettingsIcon.Location = new Point(1040, 37);
             pctSettingsIcon.Name = "pctSettingsIcon";
-            pctSettingsIcon.Size = new Size(40, 40);
+            pctSettingsIcon.Size = new Size(24, 23);
             pctSettingsIcon.SizeMode = PictureBoxSizeMode.StretchImage;
-            pctSettingsIcon.TabIndex = 26;
+            pctSettingsIcon.TabIndex = 29;
             pctSettingsIcon.TabStop = false;
-            pctSettingsIcon.Click += pctSettingsIcon_Click;
             // 
             // lblAccess
             // 
@@ -600,7 +600,6 @@ namespace Object_Oriented_Programming
             btnRentalHistory.TabIndex = 8;
             btnRentalHistory.Text = "Rental History";
             btnRentalHistory.UseVisualStyleBackColor = false;
-            btnRentalHistory.Click += btnRentalHistory_Click;
             // 
             // pctHistoryIcon
             // 
@@ -642,6 +641,7 @@ namespace Object_Oriented_Programming
             Controls.Add(pctSearchIcon);
             Controls.Add(txtSearchBar);
             Controls.Add(lblGreenProperties);
+            lblGreenProperties.BringToFront();
             Controls.Add(lblFeatureds);
             Controls.Add(pctFurnitureHome);
             Controls.Add(lblLandPageValora);
@@ -670,7 +670,7 @@ namespace Object_Oriented_Programming
             ((System.ComponentModel.ISupportInitialize)pctSettingsIcon).EndInit();
             pnlSavedProperties.ResumeLayout(false);
             pnlSavedProperties.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pctSaveIcon).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pctSaveIcon).BeginInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pctHistoryIcon).EndInit();
@@ -691,7 +691,6 @@ namespace Object_Oriented_Programming
         private Panel pnlApartment2;
         private Panel pnlApartment3;
         private Panel pnlApartment4;
-        private Panel pnlApartment5;
         private PictureBox pctSettingsIcon;
         private Label lblSimpleApartment;
         private Label lblCozyApartmentUnit;
@@ -727,7 +726,5 @@ namespace Object_Oriented_Programming
         private Button btnRentalHistory;
         private PictureBox pctHistoryIcon;
         private Label lblRentalHistory;
-
-        private Calendar cldMoveInDate;
     }
 }

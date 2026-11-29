@@ -110,17 +110,6 @@ namespace Object_Oriented_Programming
             lblBacktoHome.TabIndex = 42;
             lblBacktoHome.Text = "Back to Home";
             // 
-            // pctSettingsIcon
-            // 
-            pctSettingsIcon.Image = (Image)resources.GetObject("pctSettingsIcon.Image");
-            pctSettingsIcon.Location = new Point(1037, 30);
-            pctSettingsIcon.Name = "pctSettingsIcon";
-            pctSettingsIcon.Size = new Size(40, 40);
-            pctSettingsIcon.SizeMode = PictureBoxSizeMode.StretchImage;
-            pctSettingsIcon.TabIndex = 41;
-            pctSettingsIcon.TabStop = false;
-            pctSettingsIcon.Click += pctSettingsIcon_Click;
-            // 
             // lblGreenComputation
             // 
             lblGreenComputation.AutoSize = true;
@@ -282,7 +271,6 @@ namespace Object_Oriented_Programming
             cldMoveInDate.Location = new Point(20, 82);
             cldMoveInDate.Name = "cldMoveInDate";
             cldMoveInDate.TabIndex = 12;
-            cldMoveInDate.DateChanged += cldMoveInDate_DateChanged;
             // 
             // txtRentalDuration
             // 
@@ -560,7 +548,6 @@ namespace Object_Oriented_Programming
         private Label lblLocation;
         private Label lblUnitName;
         private Label lblLines;
-        private TextBox txtUnitName;
         private Label lblNoOfOccupants;
         private Label lblRentalDuration;
         private Label lblMoveInDate;
@@ -582,7 +569,5 @@ namespace Object_Oriented_Programming
         private Label lblMessageEntimatedInitialPay;
         private Panel panel1;
         private Button btnCancel;
-
-       
     }
 }

@@ -2,21 +2,25 @@
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
-using Microsoft.Data.SqlClient;
 
 namespace Object_Oriented_Programming
 {
     public partial class Form2 : Form
     {
-        private readonly string connectionString = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=db_OOP1;Integrated Security=True;TrustServerCertificate=True";
-        private bool isUsernameAvailable = false;
-        private bool isContactValid = false;
-        private bool isEmailValid = false;
-        private bool isPasswordValid = false;
-        private bool isPasswordMatch = false;
-        private bool isPasswordVisible = false;
+        private readonly SignUpDatabaseRepository _repository;
+        private readonly UsernameFieldValidator _usernameValidator;
+        private readonly ContactNumberFieldValidator _contactValidator;
+        private readonly EmailFieldValidator _emailValidator;
+        private readonly PasswordFieldValidator _passwordValidator;
 
-        // UI feedback controls
+        private bool _isUsernameAvailable;
+        private bool _isContactValid;
+        private bool _isEmailValid;
+        private bool _isPasswordValid;
+        private bool _isPasswordMatch;
+        private bool _isPasswordVisible;
+        private bool _isConfirmPasswordVisible;
+
         private Label lblUsernameStatus = null!;
         private Label lblBoxIndicator = null!;
         private Label lblContactStatus = null!;
@@ -33,30 +37,36 @@ namespace Object_Oriented_Programming
         {
             InitializeComponent();
 
+            _repository = new SignUpDatabaseRepository();
+            _usernameValidator = new UsernameFieldValidator(_repository, maxLength: 15);
+            _contactValidator = new ContactNumberFieldValidator(_repository);
+            _emailValidator = new EmailFieldValidator(_repository, requiredDomainSuffix: "@gmail.com");
+            _passwordValidator = new PasswordFieldValidator(_repository, maxLength: 15);
+
             RoundPanel(pnlSignUp, 20);
             RoundButton(btnSignUp, 10);
 
-            // Initially disable the Sign Up button until all criteria are met
+            txtSignUpPassword.PasswordChar = '•';
+            txtConfirmPassword.PasswordChar = '•';
             btnSignUp.Enabled = false;
 
-            // Hook up TextChanged and Resize events for real-time validation as you type
-            this.txtUsername.TextChanged += (s, e) => { txtUsername_TextChanged(s, e); ValidateFormState(); };
-            this.txtUsername.Resize += txtUsername_Resize;
+            txtUsername.TextChanged += (s, e) => { txtUsername_TextChanged(s, e); ValidateFormState(); };
+            txtUsername.Resize += txtUsername_Resize;
 
-            this.txtContactNo.TextChanged += (s, e) => { txtContactNo_TextChanged(s, e); ValidateFormState(); };
-            this.txtContactNo.Resize += txtContactNo_Resize;
+            txtContactNo.TextChanged += (s, e) => { txtContactNo_TextChanged(s, e); ValidateFormState(); };
+            txtContactNo.Resize += txtContactNo_Resize;
 
-            this.txtSignUpEmailAddress.TextChanged += (s, e) => { txtSignUpEmailAddress_TextChanged(s, e); ValidateFormState(); };
-            this.txtSignUpEmailAddress.Resize += txtSignUpEmailAddress_Resize;
+            txtSignUpEmailAddress.TextChanged += (s, e) => { txtSignUpEmailAddress_TextChanged(s, e); ValidateFormState(); };
+            txtSignUpEmailAddress.Resize += txtSignUpEmailAddress_Resize;
 
-            this.txtSignUpPassword.TextChanged += (s, e) => { txtSignUpPassword_TextChanged(s, e); ValidatePasswordMatch(); ValidateFormState(); };
-            this.txtSignUpPassword.Resize += txtSignUpPassword_Resize;
+            txtSignUpPassword.TextChanged += (s, e) => { txtSignUpPassword_TextChanged(s, e); ValidatePasswordMatch(); ValidateFormState(); };
+            txtSignUpPassword.Resize += txtSignUpPassword_Resize;
 
-            this.txtConfirmPassword.TextChanged += (s, e) => { ValidatePasswordMatch(); ValidateFormState(); };
+            txtConfirmPassword.TextChanged += (s, e) => { ValidatePasswordMatch(); ValidateFormState(); };
 
             if (chkTerms != null)
             {
-                this.chkTerms.CheckedChanged += (s, e) => ValidateFormState();
+                chkTerms.CheckedChanged += (s, e) => ValidateFormState();
             }
 
             SetupStatusComponents();
@@ -64,7 +74,6 @@ namespace Object_Oriented_Programming
 
         private void SetupStatusComponents()
         {
-            // Username Status Label Below
             lblUsernameStatus = new Label
             {
                 AutoSize = true,
@@ -77,7 +86,6 @@ namespace Object_Oriented_Programming
                 lblUsernameStatus.BringToFront();
             }
 
-            // Username Indicator Inside
             lblBoxIndicator = new Label
             {
                 AutoSize = false,
@@ -90,7 +98,6 @@ namespace Object_Oriented_Programming
             txtUsername.Controls.Add(lblBoxIndicator);
             PositionBoxIndicator();
 
-            // Contact Status Label Below
             lblContactStatus = new Label
             {
                 AutoSize = true,
@@ -103,7 +110,6 @@ namespace Object_Oriented_Programming
                 lblContactStatus.BringToFront();
             }
 
-            // Contact Indicator Inside
             lblContactBoxIndicator = new Label
             {
                 AutoSize = false,
@@ -116,7 +122,6 @@ namespace Object_Oriented_Programming
             txtContactNo.Controls.Add(lblContactBoxIndicator);
             PositionContactBoxIndicator();
 
-            // Email Status Label Below
             lblEmailStatus = new Label
             {
                 AutoSize = true,
@@ -129,7 +134,6 @@ namespace Object_Oriented_Programming
                 lblEmailStatus.BringToFront();
             }
 
-            // Email Indicator Inside
             lblEmailBoxIndicator = new Label
             {
                 AutoSize = false,
@@ -142,7 +146,6 @@ namespace Object_Oriented_Programming
             txtSignUpEmailAddress.Controls.Add(lblEmailBoxIndicator);
             PositionEmailBoxIndicator();
 
-            // Password Status Label Below
             lblPasswordStatus = new Label
             {
                 AutoSize = true,
@@ -155,7 +158,6 @@ namespace Object_Oriented_Programming
                 lblPasswordStatus.BringToFront();
             }
 
-            // Password Indicator Inside
             lblPasswordBoxIndicator = new Label
             {
                 AutoSize = false,
@@ -167,7 +169,6 @@ namespace Object_Oriented_Programming
             };
             txtSignUpPassword.Controls.Add(lblPasswordBoxIndicator);
 
-            // Confirm Password Status Label Below
             lblConfirmPasswordStatus = new Label
             {
                 AutoSize = true,
@@ -180,7 +181,6 @@ namespace Object_Oriented_Programming
                 lblConfirmPasswordStatus.BringToFront();
             }
 
-            // Confirm Password Indicator Inside
             lblConfirmPasswordBoxIndicator = new Label
             {
                 AutoSize = false,
@@ -193,7 +193,6 @@ namespace Object_Oriented_Programming
             txtConfirmPassword.Controls.Add(lblConfirmPasswordBoxIndicator);
             PositionConfirmPasswordBoxIndicator();
 
-            // Password Toggle Button Inside
             btnTogglePassword = new Button
             {
                 AutoSize = false,
@@ -216,7 +215,7 @@ namespace Object_Oriented_Programming
             if (lblBoxIndicator != null && txtUsername != null)
             {
                 lblBoxIndicator.Location = new Point(txtUsername.Width - lblBoxIndicator.Width - 3, 2);
-                lblBoxIndicator.Height = txtUsername.Height - 4;
+                lblBoxIndicator.Height = Math.Max(1, txtUsername.Height - 4);
             }
         }
 
@@ -225,7 +224,7 @@ namespace Object_Oriented_Programming
             if (lblContactBoxIndicator != null && txtContactNo != null)
             {
                 lblContactBoxIndicator.Location = new Point(txtContactNo.Width - lblContactBoxIndicator.Width - 3, 2);
-                lblContactBoxIndicator.Height = txtContactNo.Height - 4;
+                lblContactBoxIndicator.Height = Math.Max(1, txtContactNo.Height - 4);
             }
         }
 
@@ -234,7 +233,7 @@ namespace Object_Oriented_Programming
             if (lblEmailBoxIndicator != null && txtSignUpEmailAddress != null)
             {
                 lblEmailBoxIndicator.Location = new Point(txtSignUpEmailAddress.Width - lblEmailBoxIndicator.Width - 3, 2);
-                lblEmailBoxIndicator.Height = txtSignUpEmailAddress.Height - 4;
+                lblEmailBoxIndicator.Height = Math.Max(1, txtSignUpEmailAddress.Height - 4);
             }
         }
 
@@ -243,7 +242,7 @@ namespace Object_Oriented_Programming
             if (lblPasswordBoxIndicator != null && txtSignUpPassword != null && btnTogglePassword != null)
             {
                 lblPasswordBoxIndicator.Location = new Point(txtSignUpPassword.Width - lblPasswordBoxIndicator.Width - btnTogglePassword.Width - 5, 2);
-                lblPasswordBoxIndicator.Height = txtSignUpPassword.Height - 4;
+                lblPasswordBoxIndicator.Height = Math.Max(1, txtSignUpPassword.Height - 4);
             }
         }
 
@@ -252,7 +251,7 @@ namespace Object_Oriented_Programming
             if (lblConfirmPasswordBoxIndicator != null && txtConfirmPassword != null)
             {
                 lblConfirmPasswordBoxIndicator.Location = new Point(txtConfirmPassword.Width - lblConfirmPasswordBoxIndicator.Width - 3, 2);
-                lblConfirmPasswordBoxIndicator.Height = txtConfirmPassword.Height - 4;
+                lblConfirmPasswordBoxIndicator.Height = Math.Max(1, txtConfirmPassword.Height - 4);
             }
         }
 
@@ -261,7 +260,7 @@ namespace Object_Oriented_Programming
             if (btnTogglePassword != null && txtSignUpPassword != null)
             {
                 btnTogglePassword.Location = new Point(txtSignUpPassword.Width - btnTogglePassword.Width - 3, 2);
-                btnTogglePassword.Height = txtSignUpPassword.Height - 4;
+                btnTogglePassword.Height = Math.Max(1, txtSignUpPassword.Height - 4);
             }
         }
 
@@ -276,35 +275,34 @@ namespace Object_Oriented_Programming
 
         private void RoundPanel(Panel panel, int radius)
         {
-            GraphicsPath path = new GraphicsPath();
-            int diameter = radius * 2;
+            using GraphicsPath path = new GraphicsPath();
+            int diameter = Math.Max(2, radius * 2);
 
             path.AddArc(0, 0, diameter, diameter, 180, 90);
             path.AddArc(panel.Width - diameter, 0, diameter, diameter, 270, 90);
             path.AddArc(panel.Width - diameter, panel.Height - diameter, diameter, diameter, 0, 90);
             path.AddArc(0, panel.Height - diameter, diameter, diameter, 90, 90);
-
             path.CloseFigure();
+
+            panel.Region?.Dispose();
             panel.Region = new Region(path);
-            path.Dispose();
         }
 
         private void RoundButton(Button button, int radius)
         {
-            GraphicsPath path = new GraphicsPath();
-            int diameter = radius * 2;
-            diameter = Math.Min(diameter, button.Height);
+            using GraphicsPath path = new GraphicsPath();
+            int diameter = Math.Min(Math.Max(2, radius * 2), Math.Max(2, button.Height));
 
             path.AddArc(0, 0, diameter, diameter, 180, 90);
             path.AddArc(button.Width - diameter, 0, diameter, diameter, 270, 90);
             path.AddArc(button.Width - diameter, button.Height - diameter, diameter, diameter, 0, 90);
             path.AddArc(0, button.Height - diameter, diameter, diameter, 90, 90);
-
             path.CloseFigure();
+
+            button.Region?.Dispose();
             button.Region = new Region(path);
             button.FlatStyle = FlatStyle.Flat;
             button.FlatAppearance.BorderSize = 0;
-            path.Dispose();
         }
 
         private void btnLogIninSignUp_Click(object? sender, EventArgs e)
@@ -318,112 +316,104 @@ namespace Object_Oriented_Programming
 
         private void btnTogglePassword_Click(object? sender, EventArgs e)
         {
-            isPasswordVisible = !isPasswordVisible;
+            _isPasswordVisible = !_isPasswordVisible;
 
-            if (isPasswordVisible)
+            if (_isPasswordVisible)
             {
-                txtSignUpPassword.UseSystemPasswordChar = false;
+                txtSignUpPassword.PasswordChar = '\0';
                 btnTogglePassword.Text = "🔒";
             }
             else
             {
-                txtSignUpPassword.UseSystemPasswordChar = true;
+                txtSignUpPassword.PasswordChar = '•';
                 btnTogglePassword.Text = "👁";
             }
 
             txtSignUpPassword.SelectionStart = txtSignUpPassword.Text.Length;
         }
 
+        private void ShowWelcomeDialog(string username)
+        {
+            using Form welcomeDialog = new Form
+            {
+                Text = "Welcome to Valora",
+                Size = new Size(360, 175),
+                StartPosition = FormStartPosition.CenterParent,
+                FormBorderStyle = FormBorderStyle.FixedDialog,
+                MaximizeBox = false,
+                MinimizeBox = false
+            };
+
+            Label lblWelcome = new Label
+            {
+                Text = $"Welcome to Valora, {username}!",
+                Font = new Font("Segoe UI", 11, FontStyle.Bold),
+                AutoSize = false,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Dock = DockStyle.Top,
+                Height = 75
+            };
+
+            Button btnExplore = new Button
+            {
+                Text = "Explore Valora",
+                Size = new Size(140, 35),
+                Location = new Point((welcomeDialog.ClientSize.Width - 140) / 2, 85),
+                DialogResult = DialogResult.OK,
+                BackColor = Color.DarkGreen,
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat
+            };
+
+            welcomeDialog.Controls.Add(lblWelcome);
+            welcomeDialog.Controls.Add(btnExplore);
+            welcomeDialog.AcceptButton = btnExplore;
+            welcomeDialog.ShowDialog(this);
+        }
+
         private void btnSignUp_Click(object? sender, EventArgs e)
         {
-            if (!btnSignUp.Enabled) return;
+            if (!btnSignUp.Enabled)
+            {
+                return;
+            }
 
             string username = txtUsername.Text.Trim();
             string password = txtSignUpPassword.Text.Trim();
             string contactNo = txtContactNo.Text.Trim();
             string email = txtSignUpEmailAddress.Text.Trim();
 
-            // Confirmation popup before DB execution
             DialogResult confirmResult = MessageBox.Show(
                 "Are you sure you want to create this account?",
                 "Confirm Account Creation",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question);
 
-            if (confirmResult == DialogResult.Yes)
+            if (confirmResult != DialogResult.Yes)
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
-                {
-                    try
-                    {
-                        conn.Open();
+                return;
+            }
 
-                        string insertQuery = "INSERT INTO tbl_logInfos (user_name, pass_word, contact_no, email_address, is_active) VALUES (@username, @password, @contactNo, @email, @isActive)";
-                        using (SqlCommand insertCmd = new SqlCommand(insertQuery, conn))
-                        {
-                            insertCmd.Parameters.AddWithValue("@username", username);
-                            insertCmd.Parameters.AddWithValue("@password", password);
-                            insertCmd.Parameters.AddWithValue("@contactNo", contactNo);
-                            insertCmd.Parameters.AddWithValue("@email", email);
-                            insertCmd.Parameters.AddWithValue("@isActive", 1);
+            try
+            {
+                _repository.RegisterActiveUser(username, password, contactNo, email);
+                ShowWelcomeDialog(username);
 
-                            insertCmd.ExecuteNonQuery();
-                        }
-
-                        // Custom Welcome Message Dialog
-                        using (Form welcomeDialog = new Form())
-                        {
-                            welcomeDialog.Text = "Welcome to Valora";
-                            welcomeDialog.Size = new Size(360, 175);
-                            welcomeDialog.StartPosition = FormStartPosition.CenterParent;
-                            welcomeDialog.FormBorderStyle = FormBorderStyle.FixedDialog;
-                            welcomeDialog.MaximizeBox = false;
-                            welcomeDialog.MinimizeBox = false;
-
-                            Label lblWelcome = new Label
-                            {
-                                Text = $"Welcome to Valora, {username}!",
-                                Font = new Font("Segoe UI", 11, FontStyle.Bold),
-                                AutoSize = false,
-                                TextAlign = ContentAlignment.MiddleCenter,
-                                Dock = DockStyle.Top,
-                                Height = 75
-                            };
-
-                            Button btnExplore = new Button
-                            {
-                                Text = "Explore Valora",
-                                Size = new Size(140, 35),
-                                Location = new Point((welcomeDialog.ClientSize.Width - 140) / 2, 85),
-                                DialogResult = DialogResult.OK,
-                                BackColor = Color.DarkGreen,
-                                ForeColor = Color.White,
-                                FlatStyle = FlatStyle.Flat
-                            };
-
-                            welcomeDialog.Controls.Add(lblWelcome);
-                            welcomeDialog.Controls.Add(btnExplore);
-                            welcomeDialog.AcceptButton = btnExplore;
-                            welcomeDialog.ShowDialog(this);
-                        }
-
-                        Form3 LandingPageForm = new Form3();
-                        LandingPageForm.Show();
-                        this.Hide();
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show("Database error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
-                }
+                Form3 landingPageForm = new Form3();
+                landingPageForm.Show();
+                this.Hide();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Database error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void picShowPassword3_Click(object? sender, EventArgs e)
         {
-            isPasswordVisible = !isPasswordVisible;
+            _isPasswordVisible = !_isPasswordVisible;
 
-            if (isPasswordVisible)
+            if (_isPasswordVisible)
             {
                 txtSignUpPassword.PasswordChar = '\0';
                 picShowPassword3.Image = Properties.Resources.eye_open1;
@@ -437,9 +427,9 @@ namespace Object_Oriented_Programming
 
         private void picShowPassword2_Click(object? sender, EventArgs e)
         {
-            isPasswordVisible = !isPasswordVisible;
+            _isConfirmPasswordVisible = !_isConfirmPasswordVisible;
 
-            if (isPasswordVisible)
+            if (_isConfirmPasswordVisible)
             {
                 txtConfirmPassword.PasswordChar = '\0';
                 picShowPassword2.Image = Properties.Resources.eye_open1;

@@ -1,36 +1,35 @@
-﻿using System.Data;
-using Microsoft.Data.SqlClient; // Install NuGet package: Microsoft.Data.SqlClient
+﻿using System;
+using System.Data;
+using Microsoft.Data.SqlClient;
 
 namespace Object_Oriented_Programming
 {
-    public static class DatabaseInitializer
+    public abstract class SqlServerServiceBase
     {
-        // Use @"(localdb)\MSSQLLocalDB" for LocalDB, or @"localhost\SQLEXPRESS" / @"." for SQL Server
-        private const string ServerName = @"(localdb)\MSSQLLocalDB";
-        private const string DatabaseName = "db_OOP1";
-        private const string TableName = "tbl_logInfos";
+        private readonly string _serverName;
+        private readonly string _databaseName;
 
-        private static string MasterConnectionString =>
-            $"Server={ServerName};Database=master;Integrated Security=True;TrustServerCertificate=True;";
-
-        public static string AppDbConnectionString =>
-            $"Server={ServerName};Database={DatabaseName};Integrated Security=True;TrustServerCertificate=True;";
-
-        public static void EnsureDatabaseReady()
+        protected SqlServerServiceBase(string serverName, string databaseName)
         {
-            CreateDatabaseIfMissing();
-            CreateLoginTableIfMissing();
+            _serverName = serverName;
+            _databaseName = databaseName;
         }
 
-        private static void CreateDatabaseIfMissing()
+        protected string MasterConnectionString =>
+            $"Server={_serverName};Database=master;Integrated Security=True;TrustServerCertificate=True;";
+
+        public string ConnectionString =>
+            $"Server={_serverName};Database={_databaseName};Integrated Security=True;TrustServerCertificate=True;";
+
+        protected void EnsureDatabaseExists()
         {
             using var connection = new SqlConnection(MasterConnectionString);
             connection.Open();
 
             string createDatabaseSql = $"""
-                IF DB_ID(N'{DatabaseName}') IS NULL
+                IF DB_ID(N'{_databaseName}') IS NULL
                 BEGIN
-                    CREATE DATABASE [{DatabaseName}];
+                    CREATE DATABASE [{_databaseName}];
                 END
                 """;
 
@@ -38,9 +37,32 @@ namespace Object_Oriented_Programming
             command.ExecuteNonQuery();
         }
 
-        private static void CreateLoginTableIfMissing()
+        public virtual void EnsureSchemaReady()
         {
-            using var connection = new SqlConnection(AppDbConnectionString);
+            EnsureDatabaseExists();
+        }
+    }
+
+    public sealed class DatabaseInitializer : SqlServerServiceBase
+    {
+        private const string DefaultServerName = @"(localdb)\MSSQLLocalDB";
+        private const string DefaultDatabaseName = "db_OOP1";
+        private const string TableName = "tbl_logInfos";
+
+        private static readonly DatabaseInitializer Instance = new DatabaseInitializer();
+
+        public DatabaseInitializer()
+            : base(DefaultServerName, DefaultDatabaseName)
+        {
+        }
+
+        public static string AppDbConnectionString => Instance.ConnectionString;
+
+        public override void EnsureSchemaReady()
+        {
+            EnsureDatabaseExists();
+
+            using var connection = new SqlConnection(ConnectionString);
             connection.Open();
 
             string createTableSql = $"""
@@ -62,6 +84,11 @@ namespace Object_Oriented_Programming
             command.ExecuteNonQuery();
         }
 
+        public static void EnsureDatabaseReady()
+        {
+            Instance.EnsureSchemaReady();
+        }
+
         public static int InsertUser(string username, string password, string contactNo, string email, bool isActive = false)
         {
             EnsureDatabaseReady();
@@ -77,53 +104,15 @@ namespace Object_Oriented_Programming
                 """;
 
             using var command = new SqlCommand(insertSql, connection);
-            command.Parameters.Add("@user_name", SqlDbType.VarChar, 150).Value = username;
+            command.Parameters.Add("@user_name", SqlDbType.VarChar, 150).Value = username.Trim();
             command.Parameters.Add("@pass_word", SqlDbType.VarChar, 150).Value = password;
-            command.Parameters.Add("@contact_no", SqlDbType.VarChar, 150).Value = contactNo;
-            command.Parameters.Add("@email_address", SqlDbType.VarChar, 150).Value = email;
+            command.Parameters.Add("@contact_no", SqlDbType.VarChar, 150).Value = contactNo.Trim();
+            command.Parameters.Add("@email_address", SqlDbType.VarChar, 150).Value = email.Trim();
             command.Parameters.Add("@is_active", SqlDbType.Bit).Value = isActive;
 
             return command.ExecuteNonQuery();
         }
 
-        // Marks a specific user as logged in (is_active = 1) and sets all other users to 0
-        public static bool SetActiveUserById(int idLogin)
-        {
-            EnsureDatabaseReady();
-
-            using var connection = new SqlConnection(AppDbConnectionString);
-            connection.Open();
-
-            using var transaction = connection.BeginTransaction();
-
-            string resetSql = $"""
-                UPDATE [dbo].[{TableName}]
-                SET [is_active] = 0;
-                """;
-
-            using (var resetCmd = new SqlCommand(resetSql, connection, transaction))
-            {
-                resetCmd.ExecuteNonQuery();
-            }
-
-            string activateSql = $"""
-                UPDATE [dbo].[{TableName}]
-                SET [is_active] = 1
-                WHERE [id_login] = @id_login;
-                """;
-
-            int rowsAffected;
-            using (var activateCmd = new SqlCommand(activateSql, connection, transaction))
-            {
-                activateCmd.Parameters.Add("@id_login", SqlDbType.Int).Value = idLogin;
-                rowsAffected = activateCmd.ExecuteNonQuery();
-            }
-
-            transaction.Commit();
-            return rowsAffected > 0;
-        }
-
-        // Marks a specific user as logged in (is_active = 1) by username/email and sets others to 0
         public static bool SetActiveUserByLogin(string usernameOrEmail)
         {
             EnsureDatabaseReady();
@@ -160,7 +149,6 @@ namespace Object_Oriented_Programming
             return rowsAffected > 0;
         }
 
-        // Logs out all users or a specific user by setting is_active = 0
         public static int LogoutUser(int? idLogin = null)
         {
             EnsureDatabaseReady();
@@ -171,10 +159,10 @@ namespace Object_Oriented_Programming
             if (idLogin.HasValue)
             {
                 string logoutSingleSql = $"""
-            UPDATE [dbo].[{TableName}]
-            SET [is_active] = CAST(0 AS BIT)
-            WHERE [id_login] = @id_login;
-            """;
+                    UPDATE [dbo].[{TableName}]
+                    SET [is_active] = CAST(0 AS BIT)
+                    WHERE [id_login] = @id_login;
+                    """;
 
                 using var singleCmd = new SqlCommand(logoutSingleSql, connection);
                 singleCmd.Parameters.Add("@id_login", SqlDbType.Int).Value = idLogin.Value;
@@ -182,9 +170,9 @@ namespace Object_Oriented_Programming
             }
 
             string logoutAllSql = $"""
-            UPDATE [dbo].[{TableName}]
-            SET [is_active] = CAST(0 AS BIT);
-            """;
+                UPDATE [dbo].[{TableName}]
+                SET [is_active] = CAST(0 AS BIT);
+                """;
 
             using var allCmd = new SqlCommand(logoutAllSql, connection);
             return allCmd.ExecuteNonQuery();
