@@ -114,11 +114,6 @@ namespace Object_Oriented_Programming
             path.Dispose();
         }
 
-        private void Form3_Load(object sender, EventArgs e)
-        {
-
-        }
-
         private void btnLogOut_Click(object sender, EventArgs e)
         {
             Form1 LogInForm = new Form1();
@@ -209,5 +204,13 @@ namespace Object_Oriented_Programming
                 pctSaveFill4, ref isSaved4);
         }
 
+        private void pctSettingsIcon_Click(object sender, EventArgs e)
+        {
+
+            Setting settingForm = new Setting();
+
+            settingForm.Show();
+            this.Hide();
+        }
     }
 }
