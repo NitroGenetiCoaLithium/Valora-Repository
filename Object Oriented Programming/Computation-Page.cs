@@ -328,15 +328,6 @@ namespace Object_Oriented_Programming
             return "₱" + amount.ToString("N2", CultureInfo.InvariantCulture);
         }
 
-        private void pctBackIcon_Click(object sender, EventArgs e)
-        {
-            Form3 homePage =
-                new Form3();
-
-            homePage.Show();
-            this.Hide();
-        }
-
         private void pctSettingsIcon_Click(object sender, EventArgs e)
         {
             Setting settingsPage =
