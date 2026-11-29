@@ -21,9 +21,14 @@ namespace Object_Oriented_Programming
         // List of saved apartments
         public static List<Panel> SavedProperties = new List<Panel>();
 
+        // CURRENT HOME FORM
+        public static Form3 CurrentHomeForm;
+
         public Form3()
         {
             InitializeComponent();
+
+            CurrentHomeForm = this;
 
             // Rounded picture box
             RoundPictureBox(pctFurnitureHome, 20);
@@ -39,6 +44,8 @@ namespace Object_Oriented_Programming
             RoundButton(btnRent2, 20);
             RoundButton(btnRent3, 20);
             RoundButton(btnRent4, 20);
+            RoundButton(btnRentalHistory, 20);
+            RoundButton(btnSavedProperties, 20);
 
             // Default save icon visibility
             pctSaveLine1.Visible = true;
@@ -114,6 +121,7 @@ namespace Object_Oriented_Programming
             path.Dispose();
         }
 
+        // LOG OUT
         private void btnLogOut_Click(object sender, EventArgs e)
         {
             Form1 LogInForm = new Form1();
@@ -149,6 +157,35 @@ namespace Object_Oriented_Programming
 
                 lineIcon.Visible = true;
                 fillIcon.Visible = false;
+            }
+        }
+
+        // RESET HEART WHEN APARTMENT IS UNSAVED
+        public void ResetSaveStatus(Panel property)
+        {
+            if (property == pnlApartment1)
+            {
+                isSaved1 = false;
+                pctSaveLine1.Visible = true;
+                pctSaveFill1.Visible = false;
+            }
+            else if (property == pnlApartment2)
+            {
+                isSaved2 = false;
+                pctSaveLine2.Visible = true;
+                pctSaveFill2.Visible = false;
+            }
+            else if (property == pnlApartment3)
+            {
+                isSaved3 = false;
+                pctSaveLine3.Visible = true;
+                pctSaveFill3.Visible = false;
+            }
+            else if (property == pnlApartment4)
+            {
+                isSaved4 = false;
+                pctSaveLine4.Visible = true;
+                pctSaveFill4.Visible = false;
             }
         }
 
@@ -204,12 +241,32 @@ namespace Object_Oriented_Programming
                 pctSaveFill4, ref isSaved4);
         }
 
+        // OPEN SAVED APARTMENTS PAGE
+        private void pctFavoritesIcon_Click(object sender, EventArgs e)
+        {
+            Saved_Appartment_page savedPage =
+                new Saved_Appartment_page();
+
+            savedPage.Show();
+            this.Hide();
+        }
+
+        // SETTINGS
         private void pctSettingsIcon_Click(object sender, EventArgs e)
         {
-
             Setting settingForm = new Setting();
 
             settingForm.Show();
+            this.Hide();
+        }
+
+        // OPEN SAVED APARTMENTS PAGE
+        private void btnSavedProperties_Click(object sender, EventArgs e)
+        {
+            Saved_Appartment_page savedPage =
+                new Saved_Appartment_page();
+
+            savedPage.Show();
             this.Hide();
         }
     }
