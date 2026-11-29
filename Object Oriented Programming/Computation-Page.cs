@@ -19,5 +19,10 @@ namespace Object_Oriented_Programming
         {
 
         }
+
+        private void cldMoveInDate_DateChanged(object sender, DateRangeEventArgs e)
+        {
+
+        }
     }
 }
