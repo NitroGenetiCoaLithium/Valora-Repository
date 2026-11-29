@@ -172,11 +172,11 @@
 
         private Panel pnlSavedApartments;
         private Label lblTransactionRecords;
-        private Label lblMessageSavedProperties;
+        private Label lblMessageHistory;
         private PictureBox pctBackIcon;
         private Label lblBacktoHome;
         private PictureBox pctSettingsIcon;
-        private Label lblGreenProperties;
+        private Label lblGreenHistory;
         private Label lblRentalHistory;
         private Label lblLandPageValora;
         private PictureBox pctLogo;
