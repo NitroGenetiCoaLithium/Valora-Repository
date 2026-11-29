@@ -582,5 +582,7 @@ namespace Object_Oriented_Programming
         private Label lblMessageEntimatedInitialPay;
         private Panel panel1;
         private Button btnCancel;
+
+       
     }
 }
