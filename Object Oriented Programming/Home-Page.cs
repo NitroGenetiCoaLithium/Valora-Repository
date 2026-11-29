@@ -356,6 +356,7 @@ namespace Object_Oriented_Programming
         private void btnLogOut_Click(object sender, EventArgs e)
         {
             DatabaseInitializer.LogoutUser();
+            RecordHistoryRepository.SyncActiveStatusWithLogInfos();
 
             Form1 loginForm = new Form1();
 
