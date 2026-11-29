@@ -1,4 +1,6 @@
-﻿namespace Object_Oriented_Programming
+﻿using System.Globalization;
+
+namespace Object_Oriented_Programming
 {
     partial class Computation_Page
     {
@@ -357,7 +359,6 @@
             pnlPaymentBreakdown.Name = "pnlPaymentBreakdown";
             pnlPaymentBreakdown.Size = new Size(936, 307);
             pnlPaymentBreakdown.TabIndex = 47;
-            pnlPaymentBreakdown.Paint += pnlPaymentBreakdown_Paint;
             // 
             // btnCancel
             // 

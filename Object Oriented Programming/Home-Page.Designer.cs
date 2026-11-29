@@ -1,4 +1,6 @@
-﻿namespace Object_Oriented_Programming
+﻿using System.Globalization;
+
+namespace Object_Oriented_Programming
 {
     partial class Form3
     {
@@ -725,5 +727,7 @@
         private Button btnRentalHistory;
         private PictureBox pctHistoryIcon;
         private Label lblRentalHistory;
+
+        private Calendar cldMoveInDate;
     }
 }
