@@ -14,5 +14,23 @@ namespace Object_Oriented_Programming
         {
             InitializeComponent();
         }
+
+        private void pctSettingsIcon_Click(object sender, EventArgs e)
+        {
+            Setting settingsPage =
+                new Setting();
+
+            settingsPage.Show();
+            this.Hide();
+        }
+
+        private void pctBackIcon_Click(object sender, EventArgs e)
+        {
+            Form3 homePage =
+                new Form3();
+
+            homePage.Show();
+            this.Hide();
+        }
     }
 }

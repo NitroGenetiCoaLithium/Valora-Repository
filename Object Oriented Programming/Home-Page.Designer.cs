@@ -200,6 +200,7 @@
             btnRent1.TabIndex = 5;
             btnRent1.Text = "Rent";
             btnRent1.UseVisualStyleBackColor = false;
+            btnRent1.Click += btnRent1_Click;
             // 
             // lbl8kPerMonth
             // 
@@ -280,6 +281,7 @@
             btnRent2.TabIndex = 6;
             btnRent2.Text = "Rent";
             btnRent2.UseVisualStyleBackColor = false;
+            btnRent2.Click += btnRent2_Click;
             // 
             // lbl10kPerMonth
             // 
@@ -360,6 +362,7 @@
             btnRent3.TabIndex = 7;
             btnRent3.Text = "Rent";
             btnRent3.UseVisualStyleBackColor = false;
+            btnRent3.Click += btnRent3_Click;
             // 
             // lbl8500PerMonth
             // 
@@ -440,6 +443,7 @@
             btnRent4.TabIndex = 8;
             btnRent4.Text = "Rent";
             btnRent4.UseVisualStyleBackColor = false;
+            btnRent4.Click += btnRent4_Click;
             // 
             // lbl11kPerMonth
             // 
@@ -594,6 +598,7 @@
             btnRentalHistory.TabIndex = 8;
             btnRentalHistory.Text = "Rental History";
             btnRentalHistory.UseVisualStyleBackColor = false;
+            btnRentalHistory.Click += btnRentalHistory_Click;
             // 
             // pctHistoryIcon
             // 

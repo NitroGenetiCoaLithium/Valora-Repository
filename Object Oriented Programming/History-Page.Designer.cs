@@ -31,11 +31,11 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(History_Page));
             pnlSavedApartments = new Panel();
             lblTransactionRecords = new Label();
-            this.lblMessageHistory = new Label();
+            lblMessageHistory = new Label();
             pctBackIcon = new PictureBox();
             lblBacktoHome = new Label();
             pctSettingsIcon = new PictureBox();
-            this.lblGreenHistory = new Label();
+            lblGreenHistory = new Label();
             lblRentalHistory = new Label();
             lblLandPageValora = new Label();
             pctLogo = new PictureBox();
@@ -63,13 +63,13 @@
             // 
             // lblMessageHistory
             // 
-            this.lblMessageHistory.AutoSize = true;
-            this.lblMessageHistory.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            this.lblMessageHistory.Location = new Point(50, 166);
-            this.lblMessageHistory.Name = "lblMessageHistory";
-            this.lblMessageHistory.Size = new Size(383, 17);
-            this.lblMessageHistory.TabIndex = 46;
-            this.lblMessageHistory.Text = "Keep track of your previous and current apartment reservations.";
+            lblMessageHistory.AutoSize = true;
+            lblMessageHistory.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblMessageHistory.Location = new Point(50, 166);
+            lblMessageHistory.Name = "lblMessageHistory";
+            lblMessageHistory.Size = new Size(383, 17);
+            lblMessageHistory.TabIndex = 46;
+            lblMessageHistory.Text = "Keep track of your previous and current apartment reservations.";
             // 
             // pctBackIcon
             // 
@@ -80,6 +80,7 @@
             pctBackIcon.SizeMode = PictureBoxSizeMode.StretchImage;
             pctBackIcon.TabIndex = 45;
             pctBackIcon.TabStop = false;
+            pctBackIcon.Click += pctBackIcon_Click;
             // 
             // lblBacktoHome
             // 
@@ -100,17 +101,18 @@
             pctSettingsIcon.SizeMode = PictureBoxSizeMode.StretchImage;
             pctSettingsIcon.TabIndex = 43;
             pctSettingsIcon.TabStop = false;
+            pctSettingsIcon.Click += pctSettingsIcon_Click;
             // 
             // lblGreenHistory
             // 
-            this.lblGreenHistory.AutoSize = true;
-            this.lblGreenHistory.Font = new Font("Georgia", 24F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            this.lblGreenHistory.ForeColor = Color.DarkGreen;
-            this.lblGreenHistory.Location = new Point(144, 128);
-            this.lblGreenHistory.Name = "lblGreenHistory";
-            this.lblGreenHistory.Size = new Size(123, 38);
-            this.lblGreenHistory.TabIndex = 41;
-            this.lblGreenHistory.Text = "History";
+            lblGreenHistory.AutoSize = true;
+            lblGreenHistory.Font = new Font("Georgia", 24F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblGreenHistory.ForeColor = Color.DarkGreen;
+            lblGreenHistory.Location = new Point(144, 128);
+            lblGreenHistory.Name = "lblGreenHistory";
+            lblGreenHistory.Size = new Size(123, 38);
+            lblGreenHistory.TabIndex = 41;
+            lblGreenHistory.Text = "History";
             // 
             // lblRentalHistory
             // 
@@ -150,11 +152,11 @@
             ClientSize = new Size(1111, 637);
             Controls.Add(pnlSavedApartments);
             Controls.Add(lblTransactionRecords);
-            Controls.Add(this.lblMessageHistory);
+            Controls.Add(lblMessageHistory);
             Controls.Add(pctBackIcon);
             Controls.Add(lblBacktoHome);
             Controls.Add(pctSettingsIcon);
-            Controls.Add(this.lblGreenHistory);
+            Controls.Add(lblGreenHistory);
             Controls.Add(lblRentalHistory);
             Controls.Add(lblLandPageValora);
             Controls.Add(pctLogo);

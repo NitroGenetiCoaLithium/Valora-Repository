@@ -93,6 +93,16 @@ namespace Object_Oriented_Programming.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap _78fa9438077616f85ba9e31709011e64_removebg_preview {
+            get {
+                object obj = ResourceManager.GetObject("78fa9438077616f85ba9e31709011e64-removebg-preview", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap _7a5ab617_6068_48b8_8e21_8cf0411c7152_removebg_preview {
             get {
                 object obj = ResourceManager.GetObject("7a5ab617-6068-48b8-8e21-8cf0411c7152-removebg-preview", resourceCulture);

@@ -269,5 +269,50 @@ namespace Object_Oriented_Programming
             savedPage.Show();
             this.Hide();
         }
+
+        private void btnRent1_Click(object sender, EventArgs e)
+        {
+            Computation_Page computationRentPage =
+                new Computation_Page();
+
+            computationRentPage.Show();
+            this.Hide();
+        }
+
+        private void btnRent2_Click(object sender, EventArgs e)
+        {
+            Computation_Page computationRentPage =
+                new Computation_Page();
+
+            computationRentPage.Show();
+            this.Hide();
+        }
+
+        private void btnRent3_Click(object sender, EventArgs e)
+        {
+            Computation_Page computationRentPage =
+                new Computation_Page();
+
+            computationRentPage.Show();
+            this.Hide();
+        }
+
+        private void btnRent4_Click(object sender, EventArgs e)
+        {
+            Computation_Page computationRentPage =
+                new Computation_Page();
+
+            computationRentPage.Show();
+            this.Hide();
+        }
+
+        private void btnRentalHistory_Click(object sender, EventArgs e)
+        {
+            History_Page historyPage =
+                new History_Page();
+
+            historyPage.Show();
+            this.Hide();
+        }
     }
 }
