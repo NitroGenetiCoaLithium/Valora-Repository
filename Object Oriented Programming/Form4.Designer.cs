@@ -36,8 +36,6 @@
             textBox6 = new TextBox();
             label1 = new Label();
             label2 = new Label();
-            textBox7 = new TextBox();
-            label3 = new Label();
             textBox8 = new TextBox();
             textBox9 = new TextBox();
             textBox10 = new TextBox();
@@ -126,25 +124,6 @@
             label2.Size = new Size(53, 25);
             label2.TabIndex = 9;
             label2.Text = "Total:";
-            // 
-            // textBox7
-            // 
-            textBox7.Location = new Point(597, 216);
-            textBox7.Name = "textBox7";
-            textBox7.Size = new Size(394, 31);
-            textBox7.TabIndex = 10;
-            textBox7.Text = " ";
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.BackColor = Color.MintCream;
-            label3.Font = new Font("Segoe UI", 9F);
-            label3.Location = new Point(597, 188);
-            label3.Name = "label3";
-            label3.Size = new Size(66, 25);
-            label3.TabIndex = 11;
-            label3.Text = "Tax (%)";
             // 
             // textBox8
             // 
@@ -295,8 +274,6 @@
             Controls.Add(textBox10);
             Controls.Add(textBox9);
             Controls.Add(textBox8);
-            Controls.Add(label3);
-            Controls.Add(textBox7);
             Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(textBox6);
@@ -321,8 +298,6 @@
         private TextBox textBox6;
         private Label label1;
         private Label label2;
-        private TextBox textBox7;
-        private Label label3;
         private TextBox textBox8;
         private TextBox textBox9;
         private TextBox textBox10;
