@@ -1,17 +1,28 @@
+using System;
+using System.Windows.Forms;
+
 namespace Object_Oriented_Programming
 {
     internal static class Program
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            DatabaseInitializer.EnsureDatabaseReady();
+
+            try
+            {
+                DatabaseInitializer.EnsureDatabaseReady();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    ex.Message,
+                    "Database Initialization Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+
             Application.Run(new Form1());
         }
     }
