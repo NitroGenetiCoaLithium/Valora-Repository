@@ -84,7 +84,7 @@ namespace Object_Oriented_Programming
             {
                 // ORIGINAL LIGHT MODE
                 formColor = Color.White;
-                panelColor = Color.White;
+                panelColor = ColorTranslator.FromHtml("#F0F0F0");
                 textColor = ColorTranslator.FromHtml("#006400");
                 buttonColor = ColorTranslator.FromHtml("#006400");
                 textBoxColor = Color.White;

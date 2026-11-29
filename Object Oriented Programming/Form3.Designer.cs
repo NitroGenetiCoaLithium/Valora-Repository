@@ -66,6 +66,16 @@
             lblGumamelaStMarulas = new Label();
             lblModernApartment = new Label();
             pctSettingsIcon = new PictureBox();
+            lblAccess = new Label();
+            lblQuickAccess = new Label();
+            pnlSavedProperties = new Panel();
+            btnSavedProperties = new Button();
+            pctSaveIcon = new PictureBox();
+            lblSavedProperties = new Label();
+            panel1 = new Panel();
+            btnRentalHistory = new Button();
+            pctHistoryIcon = new PictureBox();
+            lblRentalHistory = new Label();
             ((System.ComponentModel.ISupportInitialize)pctFurnitureHome).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pctSearchIcon).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pctLogo).BeginInit();
@@ -82,6 +92,10 @@
             ((System.ComponentModel.ISupportInitialize)pctSaveFill4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pctSaveLine4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pctSettingsIcon).BeginInit();
+            pnlSavedProperties.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pctSaveIcon).BeginInit();
+            panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pctHistoryIcon).BeginInit();
             SuspendLayout();
             // 
             // lblLandPageValora
@@ -145,7 +159,7 @@
             // pnl1HomePage
             // 
             pnl1HomePage.BackColor = Color.Transparent;
-            pnl1HomePage.Location = new Point(-4, 977);
+            pnl1HomePage.Location = new Point(-4, 1234);
             pnl1HomePage.Name = "pnl1HomePage";
             pnl1HomePage.Size = new Size(1099, 32);
             pnl1HomePage.TabIndex = 21;
@@ -491,6 +505,116 @@
             pctSettingsIcon.TabStop = false;
             pctSettingsIcon.Click += pctSettingsIcon_Click;
             // 
+            // lblAccess
+            // 
+            lblAccess.AutoSize = true;
+            lblAccess.Font = new Font("Georgia", 24F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblAccess.ForeColor = Color.DarkGreen;
+            lblAccess.Location = new Point(130, 1016);
+            lblAccess.Name = "lblAccess";
+            lblAccess.Size = new Size(111, 38);
+            lblAccess.TabIndex = 28;
+            lblAccess.Text = "Access";
+            // 
+            // lblQuickAccess
+            // 
+            lblQuickAccess.AutoSize = true;
+            lblQuickAccess.Font = new Font("Georgia", 24F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblQuickAccess.Location = new Point(38, 1016);
+            lblQuickAccess.Name = "lblQuickAccess";
+            lblQuickAccess.Size = new Size(203, 38);
+            lblQuickAccess.TabIndex = 27;
+            lblQuickAccess.Text = "Quick Access";
+            // 
+            // pnlSavedProperties
+            // 
+            pnlSavedProperties.BackColor = Color.White;
+            pnlSavedProperties.Controls.Add(btnSavedProperties);
+            pnlSavedProperties.Controls.Add(pctSaveIcon);
+            pnlSavedProperties.Controls.Add(lblSavedProperties);
+            pnlSavedProperties.Location = new Point(38, 1066);
+            pnlSavedProperties.Name = "pnlSavedProperties";
+            pnlSavedProperties.Size = new Size(1038, 47);
+            pnlSavedProperties.TabIndex = 26;
+            // 
+            // btnSavedProperties
+            // 
+            btnSavedProperties.BackColor = Color.DarkGreen;
+            btnSavedProperties.FlatStyle = FlatStyle.Flat;
+            btnSavedProperties.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnSavedProperties.ForeColor = Color.White;
+            btnSavedProperties.Location = new Point(854, 9);
+            btnSavedProperties.Name = "btnSavedProperties";
+            btnSavedProperties.Size = new Size(167, 31);
+            btnSavedProperties.TabIndex = 8;
+            btnSavedProperties.Text = "Saved Properties";
+            btnSavedProperties.UseVisualStyleBackColor = false;
+            btnSavedProperties.Click += btnSavedProperties_Click;
+            // 
+            // pctSaveIcon
+            // 
+            pctSaveIcon.Image = (Image)resources.GetObject("pctSaveIcon.Image");
+            pctSaveIcon.Location = new Point(11, 11);
+            pctSaveIcon.Name = "pctSaveIcon";
+            pctSaveIcon.Size = new Size(25, 24);
+            pctSaveIcon.SizeMode = PictureBoxSizeMode.StretchImage;
+            pctSaveIcon.TabIndex = 5;
+            pctSaveIcon.TabStop = false;
+            // 
+            // lblSavedProperties
+            // 
+            lblSavedProperties.AutoSize = true;
+            lblSavedProperties.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold);
+            lblSavedProperties.Location = new Point(42, 10);
+            lblSavedProperties.Name = "lblSavedProperties";
+            lblSavedProperties.Size = new Size(156, 25);
+            lblSavedProperties.TabIndex = 2;
+            lblSavedProperties.Text = "Saved Properties";
+            // 
+            // panel1
+            // 
+            panel1.BackColor = Color.White;
+            panel1.Controls.Add(btnRentalHistory);
+            panel1.Controls.Add(pctHistoryIcon);
+            panel1.Controls.Add(lblRentalHistory);
+            panel1.Location = new Point(38, 1128);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(1038, 47);
+            panel1.TabIndex = 27;
+            // 
+            // btnRentalHistory
+            // 
+            btnRentalHistory.BackColor = Color.DarkGreen;
+            btnRentalHistory.FlatStyle = FlatStyle.Flat;
+            btnRentalHistory.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnRentalHistory.ForeColor = Color.White;
+            btnRentalHistory.Location = new Point(854, 9);
+            btnRentalHistory.Name = "btnRentalHistory";
+            btnRentalHistory.Size = new Size(167, 31);
+            btnRentalHistory.TabIndex = 8;
+            btnRentalHistory.Text = "Rental History";
+            btnRentalHistory.UseVisualStyleBackColor = false;
+            // 
+            // pctHistoryIcon
+            // 
+            pctHistoryIcon.Image = (Image)resources.GetObject("pctHistoryIcon.Image");
+            pctHistoryIcon.Location = new Point(11, 11);
+            pctHistoryIcon.Name = "pctHistoryIcon";
+            pctHistoryIcon.Size = new Size(25, 24);
+            pctHistoryIcon.SizeMode = PictureBoxSizeMode.StretchImage;
+            pctHistoryIcon.TabIndex = 5;
+            pctHistoryIcon.TabStop = false;
+            // 
+            // lblRentalHistory
+            // 
+            lblRentalHistory.AutoSize = true;
+            lblRentalHistory.Font = new Font("Segoe UI Semibold", 14.25F, FontStyle.Bold);
+            lblRentalHistory.Location = new Point(42, 10);
+            lblRentalHistory.Name = "lblRentalHistory";
+            lblRentalHistory.Size = new Size(134, 25);
+            lblRentalHistory.TabIndex = 2;
+            lblRentalHistory.Text = "Rental History";
+            // 
             // Form3
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -498,6 +622,10 @@
             AutoScroll = true;
             BackColor = SystemColors.Control;
             ClientSize = new Size(1111, 637);
+            Controls.Add(panel1);
+            Controls.Add(pnlSavedProperties);
+            Controls.Add(lblAccess);
+            Controls.Add(lblQuickAccess);
             Controls.Add(pctSettingsIcon);
             Controls.Add(pnlApartment4);
             Controls.Add(pnlApartment3);
@@ -533,6 +661,12 @@
             ((System.ComponentModel.ISupportInitialize)pctSaveFill4).EndInit();
             ((System.ComponentModel.ISupportInitialize)pctSaveLine4).EndInit();
             ((System.ComponentModel.ISupportInitialize)pctSettingsIcon).EndInit();
+            pnlSavedProperties.ResumeLayout(false);
+            pnlSavedProperties.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pctSaveIcon).EndInit();
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pctHistoryIcon).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -572,11 +706,19 @@
         private Label lbl10kPerMonth;
         private Label lbl8500PerMonth;
         private Label lbl11kPerMonth;
-        private Label label1;
-        private Label label2;
         private Button btnRent1;
         private Button btnRent2;
         private Button btnRent3;
         private Button btnRent4;
+        private Label lblAccess;
+        private Label lblQuickAccess;
+        private Panel pnlSavedProperties;
+        private Button btnSavedProperties;
+        private PictureBox pctSaveIcon;
+        private Label lblSavedProperties;
+        private Panel panel1;
+        private Button btnRentalHistory;
+        private PictureBox pctHistoryIcon;
+        private Label lblRentalHistory;
     }
 }
