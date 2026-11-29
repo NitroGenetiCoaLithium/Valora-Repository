@@ -145,6 +145,8 @@ namespace Object_Oriented_Programming
 
                 if (result.IsSuccess)
                 {
+                    DatabaseInitializer.SetActiveUserByLogin(username);
+
                     // Success: Credentials match database records, land on Form3
                     Form3 LandingPageForm = new Form3();
                     LandingPageForm.Show();

@@ -186,6 +186,8 @@ namespace Object_Oriented_Programming
 
             if (result == DialogResult.Yes)
             {
+                DatabaseInitializer.LogoutUser();
+
                 // FIND LOGIN FORM
                 Form1 loginForm =
                     Application.OpenForms["Form1"] as Form1;

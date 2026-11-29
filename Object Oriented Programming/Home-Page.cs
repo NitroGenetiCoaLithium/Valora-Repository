@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -356,6 +355,8 @@ namespace Object_Oriented_Programming
         // LOG OUT
         private void btnLogOut_Click(object sender, EventArgs e)
         {
+            DatabaseInitializer.LogoutUser();
+
             Form1 loginForm = new Form1();
 
             loginForm.Show();
