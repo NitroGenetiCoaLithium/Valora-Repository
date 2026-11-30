@@ -14,16 +14,6 @@ namespace Object_Oriented_Programming
         private readonly Rental_Computation_Validation _validator;
         private readonly RecordHistoryRepository _historyRepository;
 
-        private Label _lblStartDate;
-        private DateTimePicker _dtpStartDate;
-
-        private Label _lblEndDate;
-        private DateTimePicker _dtpEndDate;
-
-        private Label _lblDailyRateHeading;
-        private Label _lblDailyRateValue;
-        private Label _lblStaySummaryInfo;
-
         private bool _isSyncing = false;
         private bool _isSyncingOccupants = false;
 
@@ -43,7 +33,9 @@ namespace Object_Oriented_Programming
 
             pctLogo.BringToFront();
             lblLandPageValora.BringToFront();
-            lblLandPageValora.Location = new Point(Math.Max(lblLandPageValora.Location.X, pctLogo.Right + 6), lblLandPageValora.Location.Y);
+            lblLandPageValora.Location = new Point(
+                Math.Max(lblLandPageValora.Location.X, pctLogo.Right + 6),
+                lblLandPageValora.Location.Y);
 
             _unitId = unitId;
 
@@ -63,12 +55,17 @@ namespace Object_Oriented_Programming
             DisplayPropertyDetails();
             SetupEvents();
 
+            DateTime startDate = DateTime.Today;
+            int initialDays = 7;
+
             _isSyncing = true;
             try
             {
-                _dtpStartDate.Value = DateTime.Today;
-                _dtpEndDate.Value = DateTime.Today.AddDays(6);
-                txtRentalDuration.Text = "7";
+                dtpStartDate.MinDate = DateTime.Today;
+                dtpEndDate.MinDate = DateTime.Today;
+                dtpStartDate.Value = startDate;
+                dtpEndDate.Value = startDate.AddDays(initialDays - 1);
+                txtRentalDuration.Text = initialDays.ToString(CultureInfo.InvariantCulture);
             }
             finally
             {
@@ -81,9 +78,6 @@ namespace Object_Oriented_Programming
 
         private void SetupRentalDateAndRateControls()
         {
-            cldMoveInDate.Visible = false;
-            lblMoveInDate.Visible = false;
-
             lblRentalDuration.Text = "DURATION (DAYS)";
             lblRentalDuration.Location = new Point(268, 52);
             txtRentalDuration.Location = new Point(268, 70);
@@ -94,93 +88,6 @@ namespace Object_Oriented_Programming
             txtNoOfOccupants.Location = new Point(268, 124);
             txtNoOfOccupants.Size = new Size(168, 24);
             txtNoOfOccupants.MaxLength = 1;
-
-            _lblStartDate = new Label
-            {
-                Name = "lblStartDate",
-                AutoSize = true,
-                Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0),
-                ForeColor = Color.DarkGreen,
-                Location = new Point(20, 52),
-                Text = "START OF RENTAL"
-            };
-
-            _dtpStartDate = new DateTimePicker
-            {
-                Name = "dtpStartDate",
-                Location = new Point(20, 70),
-                Size = new Size(215, 24),
-                Format = DateTimePickerFormat.Custom,
-                CustomFormat = "MMMM dd, yyyy",
-                MinDate = DateTime.Today,
-                Value = DateTime.Today,
-                ShowUpDown = false,
-                DropDownAlign = LeftRightAlignment.Left
-            };
-
-            _lblEndDate = new Label
-            {
-                Name = "lblEndDate",
-                AutoSize = true,
-                Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0),
-                ForeColor = Color.DarkGreen,
-                Location = new Point(20, 106),
-                Text = "END OF RENTAL"
-            };
-
-            _dtpEndDate = new DateTimePicker
-            {
-                Name = "dtpEndDate",
-                Location = new Point(20, 124),
-                Size = new Size(215, 24),
-                Format = DateTimePickerFormat.Custom,
-                CustomFormat = "MMMM dd, yyyy",
-                MinDate = DateTime.Today,
-                Value = DateTime.Today.AddDays(6),
-                ShowUpDown = false,
-                DropDownAlign = LeftRightAlignment.Left
-            };
-
-            _lblDailyRateHeading = new Label
-            {
-                Name = "lblDailyRateHeading",
-                AutoSize = true,
-                Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0),
-                ForeColor = Color.DarkGreen,
-                Location = new Point(20, 162),
-                Text = "DAILY RATE"
-            };
-
-            _lblDailyRateValue = new Label
-            {
-                Name = "lblDailyRateValue",
-                AutoSize = true,
-                Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0),
-                ForeColor = Color.Black,
-                Location = new Point(20, 180),
-                Text = "₱0.00/day"
-            };
-
-            _lblStaySummaryInfo = new Label
-            {
-                Name = "lblStaySummaryInfo",
-                AutoSize = true,
-                Font = new Font("Segoe UI", 8.5F, FontStyle.Regular, GraphicsUnit.Point, 0),
-                ForeColor = Color.DimGray,
-                Location = new Point(20, 208),
-                Text = ""
-            };
-
-            pnlRentalInfo.Controls.Add(_lblStartDate);
-            pnlRentalInfo.Controls.Add(_dtpStartDate);
-            pnlRentalInfo.Controls.Add(_lblEndDate);
-            pnlRentalInfo.Controls.Add(_dtpEndDate);
-            pnlRentalInfo.Controls.Add(_lblDailyRateHeading);
-            pnlRentalInfo.Controls.Add(_lblDailyRateValue);
-            pnlRentalInfo.Controls.Add(_lblStaySummaryInfo);
-
-            _dtpStartDate.ValueChanged += StartOrEndDate_Changed;
-            _dtpEndDate.ValueChanged += StartOrEndDate_Changed;
         }
 
         private void DisplayPropertyDetails()
@@ -192,10 +99,30 @@ namespace Object_Oriented_Programming
 
         private void SetupEvents()
         {
+            dtpStartDate.ValueChanged -= StartOrEndDate_Changed;
+            dtpEndDate.ValueChanged -= StartOrEndDate_Changed;
+            dtpStartDate.CloseUp -= StartOrEndDate_Changed;
+            dtpEndDate.CloseUp -= StartOrEndDate_Changed;
+            dtpStartDate.Leave -= StartOrEndDate_Changed;
+            dtpEndDate.Leave -= StartOrEndDate_Changed;
+
+            dtpStartDate.ValueChanged += StartOrEndDate_Changed;
+            dtpEndDate.ValueChanged += StartOrEndDate_Changed;
+            dtpStartDate.CloseUp += StartOrEndDate_Changed;
+            dtpEndDate.CloseUp += StartOrEndDate_Changed;
+            dtpStartDate.Leave += StartOrEndDate_Changed;
+            dtpEndDate.Leave += StartOrEndDate_Changed;
+
+            txtRentalDuration.KeyPress -= TxtRentalDuration_KeyPress;
+            txtRentalDuration.TextChanged -= TxtRentalDuration_TextChanged;
+            txtRentalDuration.Leave -= TxtRentalDuration_Leave;
             txtRentalDuration.KeyPress += TxtRentalDuration_KeyPress;
             txtRentalDuration.TextChanged += TxtRentalDuration_TextChanged;
             txtRentalDuration.Leave += TxtRentalDuration_Leave;
 
+            txtNoOfOccupants.KeyPress -= TxtNoOfOccupants_KeyPress;
+            txtNoOfOccupants.TextChanged -= TxtNoOfOccupants_TextChanged;
+            txtNoOfOccupants.Leave -= TxtNoOfOccupants_Leave;
             txtNoOfOccupants.KeyPress += TxtNoOfOccupants_KeyPress;
             txtNoOfOccupants.TextChanged += TxtNoOfOccupants_TextChanged;
             txtNoOfOccupants.Leave += TxtNoOfOccupants_Leave;
@@ -269,8 +196,8 @@ namespace Object_Oriented_Programming
         {
             if (_isSyncing) return;
 
-            DateTime start = _dtpStartDate.Value.Date;
-            DateTime end = _dtpEndDate.Value.Date;
+            DateTime start = dtpStartDate.Value.Date;
+            DateTime end = dtpEndDate.Value.Date;
 
             if (!_validator.TryValidateDateRange(
                     start,
@@ -288,8 +215,8 @@ namespace Object_Oriented_Programming
                 _isSyncing = true;
                 try
                 {
-                    _dtpStartDate.Value = correctedStart;
-                    _dtpEndDate.Value = correctedEnd;
+                    dtpStartDate.Value = correctedStart;
+                    dtpEndDate.Value = correctedEnd;
                     start = correctedStart;
                     end = correctedEnd;
                 }
@@ -330,7 +257,7 @@ namespace Object_Oriented_Programming
                 return;
             }
 
-            DateTime start = _dtpStartDate.Value.Date;
+            DateTime start = dtpStartDate.Value.Date;
 
             if (typedDays <= 0 || typedDays > RentalComputationBase.MaxRentalDays)
             {
@@ -353,11 +280,11 @@ namespace Object_Oriented_Programming
 
         private void TxtRentalDuration_Leave(object? sender, EventArgs e)
         {
-            DateTime start = _dtpStartDate.Value.Date;
+            DateTime start = dtpStartDate.Value.Date;
 
             if (string.IsNullOrWhiteSpace(txtRentalDuration.Text))
             {
-                int currentDays = _validator.GetRentalDays(start, _dtpEndDate.Value.Date);
+                int currentDays = _validator.GetRentalDays(start, dtpEndDate.Value.Date);
                 ApplyDaysToEndDate(start, currentDays);
                 Recalculate();
                 return;
@@ -387,15 +314,15 @@ namespace Object_Oriented_Programming
                 RentalComputationBase.MaxRentalDays);
 
             DateTime newEndDate = startDate.Date.AddDays(safeDays - 1);
-            if (newEndDate < _dtpEndDate.MinDate)
+            if (newEndDate < dtpEndDate.MinDate)
             {
-                newEndDate = _dtpEndDate.MinDate;
+                newEndDate = dtpEndDate.MinDate;
             }
 
             _isSyncing = true;
             try
             {
-                _dtpEndDate.Value = newEndDate;
+                dtpEndDate.Value = newEndDate;
                 txtRentalDuration.Text = safeDays.ToString(CultureInfo.InvariantCulture);
                 txtRentalDuration.SelectionStart = txtRentalDuration.Text.Length;
             }
@@ -407,8 +334,8 @@ namespace Object_Oriented_Programming
 
         private void Recalculate()
         {
-            DateTime startDate = _dtpStartDate.Value.Date;
-            DateTime endDate = _dtpEndDate.Value.Date;
+            DateTime startDate = dtpStartDate.Value.Date;
+            DateTime endDate = dtpEndDate.Value.Date;
 
             int days = _validator.GetRentalDays(startDate, endDate);
             decimal dailyRate = _validator.GetDailyRate(startDate);
@@ -418,8 +345,8 @@ namespace Object_Oriented_Programming
             decimal advancePayment = _validator.CalculateFirstMonthAdvance(startDate, days);
             decimal totalInitial = _validator.CalculateTotalInitialPayment(startDate, days);
 
-            _lblDailyRateValue.Text = $"{FormatPeso(dailyRate)}/day";
-            _lblStaySummaryInfo.Text =
+            lblDailyRateValue.Text = $"{FormatPeso(dailyRate)}/day";
+            lblStaySummaryInfo.Text =
                 $"Total stay: {days} {(days == 1 ? "day" : "days")} (Max: 1 year / 365 days)";
 
             string dayWord = days == 1 ? "day" : "days";
@@ -462,8 +389,8 @@ namespace Object_Oriented_Programming
 
         private void ShowReservationSummary()
         {
-            DateTime startDate = _dtpStartDate.Value.Date;
-            DateTime endDate = _dtpEndDate.Value.Date;
+            DateTime startDate = dtpStartDate.Value.Date;
+            DateTime endDate = dtpEndDate.Value.Date;
 
             if (!_validator.TryValidateDateRange(
                     startDate,
@@ -476,8 +403,8 @@ namespace Object_Oriented_Programming
                 _isSyncing = true;
                 try
                 {
-                    _dtpStartDate.Value = correctedStart;
-                    _dtpEndDate.Value = correctedEnd;
+                    dtpStartDate.Value = correctedStart;
+                    dtpEndDate.Value = correctedEnd;
                 }
                 finally
                 {
