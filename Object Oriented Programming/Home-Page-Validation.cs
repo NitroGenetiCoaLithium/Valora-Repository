@@ -32,7 +32,7 @@ namespace Object_Oriented_Programming
 
         public virtual string FormatRentDisplay(decimal monthlyRent)
         {
-            return $"₱{Math.Max(0m, monthlyRent).ToString("N2", CultureInfo.InvariantCulture)}/month";
+            return $"₱{Math.Max(0m, monthlyRent).ToString("N1", CultureInfo.InvariantCulture)}/month";
         }
     }
 
@@ -40,7 +40,7 @@ namespace Object_Oriented_Programming
     {
         private readonly decimal _minimumRent;
 
-        public FeaturedListingValidator(decimal minimumRent = 1000m)
+        public FeaturedListingValidator(decimal minimumRent = 500m)
         {
             _minimumRent = Math.Max(0m, minimumRent);
         }
@@ -56,22 +56,11 @@ namespace Object_Oriented_Programming
 
             if (monthlyRent < _minimumRent)
             {
-                errorMessage = $"Monthly rent must be at least ₱{_minimumRent.ToString("N2", CultureInfo.InvariantCulture)}.";
+                errorMessage = $"Monthly rent must be at least ₱{_minimumRent.ToString("N1", CultureInfo.InvariantCulture)}.";
                 return false;
             }
 
             return true;
-        }
-
-        public override string FormatRentDisplay(decimal monthlyRent)
-        {
-            decimal safeRent = Math.Max(0m, monthlyRent);
-            if (safeRent >= 1000m && safeRent % 1000m == 0m)
-            {
-                return $"₱{(safeRent / 1000m).ToString("0.##", CultureInfo.InvariantCulture)}k/month";
-            }
-
-            return base.FormatRentDisplay(safeRent);
         }
 
         public decimal ParseRentAmount(string rawRentText)
@@ -82,16 +71,16 @@ namespace Object_Oriented_Programming
             }
 
             string normalized = rawRentText.Trim().ToLowerInvariant();
-            Match kMatch = Regex.Match(normalized, @"(\d+(?:\.\d+)?)\s*k");
+            Match kMatch = Regex.Match(normalized, @"(\d+(?:\.\d)?)\s*k");
             if (kMatch.Success && decimal.TryParse(kMatch.Groups[1].Value, NumberStyles.Any, CultureInfo.InvariantCulture, out decimal kValue))
             {
-                return Math.Round(kValue * 1000m, 2, MidpointRounding.AwayFromZero);
+                return Math.Round(kValue * 1000m, 1, MidpointRounding.AwayFromZero);
             }
 
             string numericOnly = Regex.Replace(normalized, @"[^0-9.]", string.Empty);
             if (decimal.TryParse(numericOnly, NumberStyles.Any, CultureInfo.InvariantCulture, out decimal amount))
             {
-                return Math.Round(amount, 2, MidpointRounding.AwayFromZero);
+                return Math.Round(amount, 1, MidpointRounding.AwayFromZero);
             }
 
             return 0m;

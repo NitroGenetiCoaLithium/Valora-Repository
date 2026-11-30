@@ -546,8 +546,14 @@ namespace Object_Oriented_Programming
                     return;
                 }
 
+                TransactionHistoryService.RecordReservation(
+                    _propertyName,
+                    _location,
+                    _monthlyRent,
+                    totalInitial);
+
                 MessageBox.Show(
-                    "Your reservation details have been confirmed for review.\n\n" +
+                    "Your reservation details have been confirmed for review and added to Transaction History.\n\n" +
                     "Please coordinate with the property owner for the next steps.",
                     "Reservation Details Confirmed",
                     MessageBoxButtons.OK,
