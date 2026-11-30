@@ -49,12 +49,17 @@ namespace Object_Oriented_Programming
             lblApartmentDetails = new Label();
             lblLines = new Label();
             pnlRentalInfo = new Panel();
-            cldMoveInDate = new MonthCalendar();
+            lblStartDate = new Label();
+            dtpStartDate = new DateTimePicker();
+            lblEndDate = new Label();
+            dtpEndDate = new DateTimePicker();
+            lblDailyRateHeading = new Label();
+            lblDailyRateValue = new Label();
+            lblStaySummaryInfo = new Label();
             txtRentalDuration = new TextBox();
             txtNoOfOccupants = new TextBox();
             lblNoOfOccupants = new Label();
             lblRentalDuration = new Label();
-            lblMoveInDate = new Label();
             lblRentalInformation = new Label();
             pnlPaymentBreakdown = new Panel();
             btnCancel = new Button();
@@ -110,6 +115,16 @@ namespace Object_Oriented_Programming
             lblBacktoHome.TabIndex = 42;
             lblBacktoHome.Text = "Back to Home";
             // 
+            // pctSettingsIcon
+            // 
+            pctSettingsIcon.Location = new Point(1020, 21);
+            pctSettingsIcon.Name = "pctSettingsIcon";
+            pctSettingsIcon.Size = new Size(24, 24);
+            pctSettingsIcon.SizeMode = PictureBoxSizeMode.StretchImage;
+            pctSettingsIcon.TabIndex = 49;
+            pctSettingsIcon.TabStop = false;
+            pctSettingsIcon.Visible = false;
+            // 
             // lblGreenComputation
             // 
             lblGreenComputation.AutoSize = true;
@@ -134,8 +149,9 @@ namespace Object_Oriented_Programming
             // lblLandPageValora
             // 
             lblLandPageValora.AutoSize = true;
+            lblLandPageValora.BackColor = Color.Transparent;
             lblLandPageValora.Font = new Font("Georgia", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblLandPageValora.Location = new Point(59, 34);
+            lblLandPageValora.Location = new Point(77, 34);
             lblLandPageValora.Name = "lblLandPageValora";
             lblLandPageValora.Size = new Size(74, 25);
             lblLandPageValora.TabIndex = 37;
@@ -143,6 +159,7 @@ namespace Object_Oriented_Programming
             // 
             // pctLogo
             // 
+            pctLogo.BackColor = Color.Transparent;
             pctLogo.Image = (Image)resources.GetObject("pctLogo.Image");
             pctLogo.Location = new Point(18, 21);
             pctLogo.Name = "pctLogo";
@@ -254,43 +271,119 @@ namespace Object_Oriented_Programming
             // pnlRentalInfo
             // 
             pnlRentalInfo.BackColor = Color.White;
-            pnlRentalInfo.Controls.Add(cldMoveInDate);
+            pnlRentalInfo.Controls.Add(lblStartDate);
+            pnlRentalInfo.Controls.Add(dtpStartDate);
+            pnlRentalInfo.Controls.Add(lblEndDate);
+            pnlRentalInfo.Controls.Add(dtpEndDate);
+            pnlRentalInfo.Controls.Add(lblDailyRateHeading);
+            pnlRentalInfo.Controls.Add(lblDailyRateValue);
+            pnlRentalInfo.Controls.Add(lblStaySummaryInfo);
             pnlRentalInfo.Controls.Add(txtRentalDuration);
             pnlRentalInfo.Controls.Add(txtNoOfOccupants);
             pnlRentalInfo.Controls.Add(lblNoOfOccupants);
             pnlRentalInfo.Controls.Add(lblRentalDuration);
-            pnlRentalInfo.Controls.Add(lblMoveInDate);
             pnlRentalInfo.Controls.Add(lblRentalInformation);
             pnlRentalInfo.Location = new Point(561, 205);
             pnlRentalInfo.Name = "pnlRentalInfo";
             pnlRentalInfo.Size = new Size(459, 265);
             pnlRentalInfo.TabIndex = 46;
             // 
-            // cldMoveInDate
+            // lblStartDate
             // 
-            cldMoveInDate.Location = new Point(20, 82);
-            cldMoveInDate.Name = "cldMoveInDate";
-            cldMoveInDate.TabIndex = 12;
+            lblStartDate.AutoSize = true;
+            lblStartDate.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblStartDate.ForeColor = Color.DarkGreen;
+            lblStartDate.Location = new Point(20, 52);
+            lblStartDate.Name = "lblStartDate";
+            lblStartDate.Size = new Size(106, 13);
+            lblStartDate.TabIndex = 13;
+            lblStartDate.Text = "START OF RENTAL";
+            // 
+            // dtpStartDate
+            // 
+            dtpStartDate.CustomFormat = "MMMM dd, yyyy";
+            dtpStartDate.DropDownAlign = LeftRightAlignment.Left;
+            dtpStartDate.Format = DateTimePickerFormat.Custom;
+            dtpStartDate.Location = new Point(20, 70);
+            dtpStartDate.Name = "dtpStartDate";
+            dtpStartDate.Size = new Size(215, 24);
+            dtpStartDate.TabIndex = 14;
+            // 
+            // lblEndDate
+            // 
+            lblEndDate.AutoSize = true;
+            lblEndDate.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblEndDate.ForeColor = Color.DarkGreen;
+            lblEndDate.Location = new Point(20, 106);
+            lblEndDate.Name = "lblEndDate";
+            lblEndDate.Size = new Size(99, 13);
+            lblEndDate.TabIndex = 15;
+            lblEndDate.Text = "END OF RENTAL";
+            // 
+            // dtpEndDate
+            // 
+            dtpEndDate.CustomFormat = "MMMM dd, yyyy";
+            dtpEndDate.DropDownAlign = LeftRightAlignment.Left;
+            dtpEndDate.Format = DateTimePickerFormat.Custom;
+            dtpEndDate.Location = new Point(20, 124);
+            dtpEndDate.Name = "dtpEndDate";
+            dtpEndDate.Size = new Size(215, 24);
+            dtpEndDate.TabIndex = 16;
+            // 
+            // lblDailyRateHeading
+            // 
+            lblDailyRateHeading.AutoSize = true;
+            lblDailyRateHeading.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblDailyRateHeading.ForeColor = Color.DarkGreen;
+            lblDailyRateHeading.Location = new Point(20, 162);
+            lblDailyRateHeading.Name = "lblDailyRateHeading";
+            lblDailyRateHeading.Size = new Size(71, 13);
+            lblDailyRateHeading.TabIndex = 17;
+            lblDailyRateHeading.Text = "DAILY RATE";
+            // 
+            // lblDailyRateValue
+            // 
+            lblDailyRateValue.AutoSize = true;
+            lblDailyRateValue.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblDailyRateValue.ForeColor = Color.Black;
+            lblDailyRateValue.Location = new Point(20, 180);
+            lblDailyRateValue.Name = "lblDailyRateValue";
+            lblDailyRateValue.Size = new Size(80, 20);
+            lblDailyRateValue.TabIndex = 18;
+            lblDailyRateValue.Text = "₱0.00/day";
+            // 
+            // lblStaySummaryInfo
+            // 
+            lblStaySummaryInfo.AutoSize = true;
+            lblStaySummaryInfo.Font = new Font("Segoe UI", 8.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblStaySummaryInfo.ForeColor = Color.DimGray;
+            lblStaySummaryInfo.Location = new Point(20, 208);
+            lblStaySummaryInfo.Name = "lblStaySummaryInfo";
+            lblStaySummaryInfo.Size = new Size(243, 15);
+            lblStaySummaryInfo.TabIndex = 19;
+            lblStaySummaryInfo.Text = "Total stay: 7 days (Max: 1 year / 365 days)";
             // 
             // txtRentalDuration
             // 
-            txtRentalDuration.Location = new Point(268, 83);
+            txtRentalDuration.Location = new Point(268, 70);
+            txtRentalDuration.MaxLength = 3;
             txtRentalDuration.Name = "txtRentalDuration";
-            txtRentalDuration.Size = new Size(164, 23);
+            txtRentalDuration.Size = new Size(168, 24);
             txtRentalDuration.TabIndex = 11;
             // 
             // txtNoOfOccupants
             // 
-            txtNoOfOccupants.Location = new Point(268, 152);
+            txtNoOfOccupants.Location = new Point(268, 124);
+            txtNoOfOccupants.MaxLength = 1;
             txtNoOfOccupants.Name = "txtNoOfOccupants";
-            txtNoOfOccupants.Size = new Size(164, 23);
+            txtNoOfOccupants.Size = new Size(168, 24);
             txtNoOfOccupants.TabIndex = 10;
             // 
             // lblNoOfOccupants
             // 
             lblNoOfOccupants.AutoSize = true;
             lblNoOfOccupants.ForeColor = Color.DarkGreen;
-            lblNoOfOccupants.Location = new Point(268, 130);
+            lblNoOfOccupants.Location = new Point(268, 106);
             lblNoOfOccupants.Name = "lblNoOfOccupants";
             lblNoOfOccupants.Size = new Size(145, 15);
             lblNoOfOccupants.TabIndex = 9;
@@ -300,21 +393,11 @@ namespace Object_Oriented_Programming
             // 
             lblRentalDuration.AutoSize = true;
             lblRentalDuration.ForeColor = Color.DarkGreen;
-            lblRentalDuration.Location = new Point(268, 65);
+            lblRentalDuration.Location = new Point(268, 52);
             lblRentalDuration.Name = "lblRentalDuration";
-            lblRentalDuration.Size = new Size(110, 15);
+            lblRentalDuration.Size = new Size(105, 15);
             lblRentalDuration.TabIndex = 8;
-            lblRentalDuration.Text = "RENTAL DURATION";
-            // 
-            // lblMoveInDate
-            // 
-            lblMoveInDate.AutoSize = true;
-            lblMoveInDate.ForeColor = Color.DarkGreen;
-            lblMoveInDate.Location = new Point(20, 65);
-            lblMoveInDate.Name = "lblMoveInDate";
-            lblMoveInDate.Size = new Size(88, 15);
-            lblMoveInDate.TabIndex = 8;
-            lblMoveInDate.Text = "MOVE-IN DATE";
+            lblRentalDuration.Text = "DURATION (DAYS)";
             // 
             // lblRentalInformation
             // 
@@ -523,6 +606,8 @@ namespace Object_Oriented_Programming
             pnlRentalInfo.PerformLayout();
             pnlPaymentBreakdown.ResumeLayout(false);
             pnlPaymentBreakdown.PerformLayout();
+            pctLogo.BringToFront();
+            lblLandPageValora.BringToFront();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -550,10 +635,15 @@ namespace Object_Oriented_Programming
         private Label lblLines;
         private Label lblNoOfOccupants;
         private Label lblRentalDuration;
-        private Label lblMoveInDate;
         private Label lblRentalInformation;
+        private Label lblStartDate;
+        private DateTimePicker dtpStartDate;
+        private Label lblEndDate;
+        private DateTimePicker dtpEndDate;
+        private Label lblDailyRateHeading;
+        private Label lblDailyRateValue;
+        private Label lblStaySummaryInfo;
         private TextBox txtNoOfOccupants;
-        private MonthCalendar cldMoveInDate;
         private TextBox txtRentalDuration;
         private Label lblMonthlyRentBreakdown;
         private Label lblPaymentBreakdown;
