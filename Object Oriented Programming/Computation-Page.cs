@@ -7,6 +7,7 @@ namespace Object_Oriented_Programming
 {
     public partial class Computation_Page : Form
     {
+        private readonly int _unitId;
         private readonly string _propertyName;
         private readonly string _location;
         private readonly decimal _monthlyRent;
@@ -27,13 +28,24 @@ namespace Object_Oriented_Programming
         private bool _isSyncingOccupants = false;
 
         public Computation_Page()
-            : this("Unit Name", "Unit Location", 8000m)
+            : this(0, "Unit Name", "Unit Location", 8000m)
         {
         }
 
         public Computation_Page(string propertyName, string location, decimal monthlyRent)
+            : this(0, propertyName, location, monthlyRent)
+        {
+        }
+
+        public Computation_Page(int unitId, string propertyName, string location, decimal monthlyRent)
         {
             InitializeComponent();
+
+            pctLogo.BringToFront();
+            lblLandPageValora.BringToFront();
+            lblLandPageValora.Location = new Point(Math.Max(lblLandPageValora.Location.X, pctLogo.Right + 6), lblLandPageValora.Location.Y);
+
+            _unitId = unitId;
 
             _propertyName = string.IsNullOrWhiteSpace(propertyName)
                 ? "Unit Name"
@@ -550,7 +562,8 @@ namespace Object_Oriented_Programming
                     _propertyName,
                     _location,
                     _monthlyRent,
-                    totalInitial);
+                    totalInitial,
+                    unitId: _unitId);
 
                 MessageBox.Show(
                     "Your reservation details have been confirmed for review and added to Transaction History.\n\n" +
