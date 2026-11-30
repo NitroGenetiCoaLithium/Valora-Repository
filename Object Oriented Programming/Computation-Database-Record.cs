@@ -56,6 +56,7 @@ namespace Object_Oriented_Programming
 
         public abstract void EnsureTableReady();
         public abstract bool TrySaveRecord(RecordHistoryEntry entry, out string message);
+        public abstract void SyncActiveStatus(string? activeUserName, bool isLoggedIn);
     }
 
     public sealed class RecordHistoryRepository : RentalRecordRepositoryBase
@@ -99,35 +100,44 @@ namespace Object_Oriented_Programming
             command.ExecuteNonQuery();
         }
 
-        public void SyncActiveStatusWithLogInfos()
+        public override void SyncActiveStatus(string? activeUserName, bool isLoggedIn)
         {
             EnsureTableReady();
 
             using var connection = new SqlConnection(ConnectionString);
             connection.Open();
 
+            if (!isLoggedIn || string.IsNullOrWhiteSpace(activeUserName))
+            {
+                string resetAllSql = $"UPDATE [dbo].[{TableName}] SET [is_active] = CAST(0 AS BIT);";
+                using var resetCmd = new SqlCommand(resetAllSql, connection);
+                resetCmd.ExecuteNonQuery();
+                return;
+            }
+
             string syncSql = $"""
                 UPDATE h
                 SET [is_active] = CASE
-                    WHEN EXISTS (
-                        SELECT 1
-                        FROM [dbo].[tbl_logInfos] l
-                        WHERE l.[user_name] = h.[user_name]
-                          AND l.[is_active] = 1
-                    ) THEN CAST(1 AS BIT)
+                    WHEN h.[user_name] = @user_name THEN CAST(1 AS BIT)
                     ELSE CAST(0 AS BIT)
                 END
                 FROM [dbo].[{TableName}] h;
                 """;
 
             using var command = new SqlCommand(syncSql, connection);
+            command.Parameters.Add("@user_name", SqlDbType.VarChar, 150).Value = activeUserName.Trim();
             command.ExecuteNonQuery();
+        }
+
+        public void SyncActiveStatusWithLogInfos()
+        {
+            string? activeUser = GetActiveUserName();
+            SyncActiveStatus(activeUser, !string.IsNullOrWhiteSpace(activeUser));
         }
 
         public string? GetActiveUserName()
         {
             DatabaseInitializer.EnsureDatabaseReady();
-            SyncActiveStatusWithLogInfos();
 
             using var connection = new SqlConnection(ConnectionString);
             connection.Open();

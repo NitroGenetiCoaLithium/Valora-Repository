@@ -1,6 +1,6 @@
 ﻿namespace Object_Oriented_Programming
 {
-    public sealed class HomePageSessionRepository : SqlServerServiceBase
+    public sealed class HomePageSessionRepository : SessionStateRepositoryBase
     {
         private readonly RecordHistoryRepository _historyRepository;
 
@@ -10,10 +10,23 @@
             _historyRepository = new RecordHistoryRepository();
         }
 
+        public override void SetSessionActiveState(string? userName, bool isActive)
+        {
+            if (isActive && !string.IsNullOrWhiteSpace(userName))
+            {
+                DatabaseInitializer.SetActiveUserByLogin(userName);
+                _historyRepository.SyncActiveStatus(activeUserName: userName, isLoggedIn: true);
+            }
+            else
+            {
+                DatabaseInitializer.LogoutUser();
+                _historyRepository.SyncActiveStatus(activeUserName: null, isLoggedIn: false);
+            }
+        }
+
         public void SignOutAndSyncRecords()
         {
-            DatabaseInitializer.LogoutUser();
-            _historyRepository.SyncActiveStatusWithLogInfos();
+            SetSessionActiveState(userName: null, isActive: false);
         }
     }
 }

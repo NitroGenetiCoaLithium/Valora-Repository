@@ -43,6 +43,115 @@ namespace Object_Oriented_Programming
         }
     }
 
+    public abstract class SessionStateRepositoryBase : SqlServerServiceBase
+    {
+        protected SessionStateRepositoryBase(string serverName, string databaseName)
+            : base(serverName, databaseName)
+        {
+        }
+
+        public abstract void SetSessionActiveState(string? userName, bool isActive);
+    }
+
+    public sealed class LoginSessionRepository : SessionStateRepositoryBase
+    {
+        private const string LogInfosTable = "tbl_logInfos";
+        private const string RecordHistoryTable = "tbl_RecordHistory";
+
+        public LoginSessionRepository(string serverName = @"(localdb)\MSSQLLocalDB", string databaseName = "db_OOP1")
+            : base(serverName, databaseName)
+        {
+        }
+
+        public string? ResolveUserName(string usernameOrEmail)
+        {
+            DatabaseInitializer.EnsureDatabaseReady();
+
+            using var connection = new SqlConnection(ConnectionString);
+            connection.Open();
+
+            string lookupSql = $"""
+                SELECT TOP (1) [user_name]
+                FROM [dbo].[{LogInfosTable}]
+                WHERE [user_name] = @login OR [email_address] = @login
+                ORDER BY [id_login] DESC;
+                """;
+
+            using var command = new SqlCommand(lookupSql, connection);
+            command.Parameters.Add("@login", SqlDbType.VarChar, 150).Value = usernameOrEmail.Trim();
+
+            object? result = command.ExecuteScalar();
+            return result == null || result == DBNull.Value ? null : result.ToString();
+        }
+
+        public override void SetSessionActiveState(string? userName, bool isActive)
+        {
+            DatabaseInitializer.EnsureDatabaseReady();
+
+            using var connection = new SqlConnection(ConnectionString);
+            connection.Open();
+
+            using var transaction = connection.BeginTransaction();
+
+            byte bitValue = isActive ? (byte)1 : (byte)0;
+
+            string resetLogInfosSql = $"UPDATE [dbo].[{LogInfosTable}] SET [is_active] = CAST(0 AS BIT);";
+            using (var resetLogCmd = new SqlCommand(resetLogInfosSql, connection, transaction))
+            {
+                resetLogCmd.ExecuteNonQuery();
+            }
+
+            if (isActive && !string.IsNullOrWhiteSpace(userName))
+            {
+                string activateLogSql = $"""
+                    UPDATE [dbo].[{LogInfosTable}]
+                    SET [is_active] = CAST(1 AS BIT)
+                    WHERE [user_name] = @user_name;
+                    """;
+
+                using var activateLogCmd = new SqlCommand(activateLogSql, connection, transaction);
+                activateLogCmd.Parameters.Add("@user_name", SqlDbType.VarChar, 150).Value = userName.Trim();
+                activateLogCmd.ExecuteNonQuery();
+            }
+
+            if (OBJECT_ID_EXISTS(connection, transaction, RecordHistoryTable))
+            {
+                if (isActive && !string.IsNullOrWhiteSpace(userName))
+                {
+                    string syncHistorySql = $"""
+                        UPDATE h
+                        SET [is_active] = CASE
+                            WHEN h.[user_name] = @user_name THEN CAST(1 AS BIT)
+                            ELSE CAST(0 AS BIT)
+                        END
+                        FROM [dbo].[{RecordHistoryTable}] h;
+                        """;
+
+                    using var historyCmd = new SqlCommand(syncHistorySql, connection, transaction);
+                    historyCmd.Parameters.Add("@user_name", SqlDbType.VarChar, 150).Value = userName.Trim();
+                    historyCmd.ExecuteNonQuery();
+                }
+                else
+                {
+                    string resetHistorySql = $"UPDATE [dbo].[{RecordHistoryTable}] SET [is_active] = CAST(0 AS BIT);";
+                    using var resetHistoryCmd = new SqlCommand(resetHistorySql, connection, transaction);
+                    resetHistoryCmd.ExecuteNonQuery();
+                }
+            }
+
+            transaction.Commit();
+        }
+
+        private static bool OBJECT_ID_EXISTS(SqlConnection connection, SqlTransaction transaction, string tableName)
+        {
+            const string checkSql = "SELECT OBJECT_ID(@fullName, N'U');";
+            using var cmd = new SqlCommand(checkSql, connection, transaction);
+            cmd.Parameters.Add("@fullName", SqlDbType.NVarChar, 260).Value = $"[dbo].[{tableName}]";
+            object? result = cmd.ExecuteScalar();
+            return result != null && result != DBNull.Value;
+        }
+    }
+
     public sealed class DatabaseInitializer : SqlServerServiceBase
     {
         private const string DefaultServerName = @"(localdb)\MSSQLLocalDB";
@@ -115,67 +224,40 @@ namespace Object_Oriented_Programming
 
         public static bool SetActiveUserByLogin(string usernameOrEmail)
         {
-            EnsureDatabaseReady();
-
-            using var connection = new SqlConnection(AppDbConnectionString);
-            connection.Open();
-
-            using var transaction = connection.BeginTransaction();
-
-            string resetSql = $"""
-                UPDATE [dbo].[{TableName}]
-                SET [is_active] = 0;
-                """;
-
-            using (var resetCmd = new SqlCommand(resetSql, connection, transaction))
+            var sessionRepository = new LoginSessionRepository();
+            string? resolvedUserName = sessionRepository.ResolveUserName(usernameOrEmail);
+            if (string.IsNullOrWhiteSpace(resolvedUserName))
             {
-                resetCmd.ExecuteNonQuery();
+                return false;
             }
 
-            string activateSql = $"""
-                UPDATE [dbo].[{TableName}]
-                SET [is_active] = 1
-                WHERE [user_name] = @login OR [email_address] = @login;
-                """;
-
-            int rowsAffected;
-            using (var activateCmd = new SqlCommand(activateSql, connection, transaction))
-            {
-                activateCmd.Parameters.Add("@login", SqlDbType.VarChar, 150).Value = usernameOrEmail.Trim();
-                rowsAffected = activateCmd.ExecuteNonQuery();
-            }
-
-            transaction.Commit();
-            return rowsAffected > 0;
+            sessionRepository.SetSessionActiveState(resolvedUserName, isActive: true);
+            return true;
         }
 
         public static int LogoutUser(int? idLogin = null)
         {
             EnsureDatabaseReady();
 
+            if (!idLogin.HasValue)
+            {
+                var sessionRepository = new LoginSessionRepository();
+                sessionRepository.SetSessionActiveState(userName: null, isActive: false);
+                return 1;
+            }
+
             using var connection = new SqlConnection(AppDbConnectionString);
             connection.Open();
 
-            if (idLogin.HasValue)
-            {
-                string logoutSingleSql = $"""
-                    UPDATE [dbo].[{TableName}]
-                    SET [is_active] = CAST(0 AS BIT)
-                    WHERE [id_login] = @id_login;
-                    """;
-
-                using var singleCmd = new SqlCommand(logoutSingleSql, connection);
-                singleCmd.Parameters.Add("@id_login", SqlDbType.Int).Value = idLogin.Value;
-                return singleCmd.ExecuteNonQuery();
-            }
-
-            string logoutAllSql = $"""
+            string logoutSingleSql = $"""
                 UPDATE [dbo].[{TableName}]
-                SET [is_active] = CAST(0 AS BIT);
+                SET [is_active] = CAST(0 AS BIT)
+                WHERE [id_login] = @id_login;
                 """;
 
-            using var allCmd = new SqlCommand(logoutAllSql, connection);
-            return allCmd.ExecuteNonQuery();
+            using var singleCmd = new SqlCommand(logoutSingleSql, connection);
+            singleCmd.Parameters.Add("@id_login", SqlDbType.Int).Value = idLogin.Value;
+            return singleCmd.ExecuteNonQuery();
         }
     }
 }
